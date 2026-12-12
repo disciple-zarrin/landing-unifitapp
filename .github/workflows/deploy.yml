@@ -1,0 +1,66 @@
+name: Deploy Unifit Landing to Production
+
+on:
+  push:
+    branches:
+      - main
+      - master
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-unifit-landing-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy Static Landing to Production
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Package Landing Site
+        run: |
+          tar -czf landing_dist.tar.gz \
+            --exclude='.git' \
+            --exclude='.github' \
+            --exclude='.gitignore' \
+            --exclude='landing_dist.tar.gz' \
+            .
+
+      - name: Setup SSH Key
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SERVER_SSH_KEY }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT || 22 }}
+        run: |
+          mkdir -p ~/.ssh
+          echo "$SSH_PRIVATE_KEY" > ~/.ssh/id_deploy
+          chmod 600 ~/.ssh/id_deploy
+          ssh-keyscan -p "$SERVER_PORT" "$SERVER_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+
+      - name: Transfer Package to Server
+        env:
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT || 22 }}
+        run: |
+          scp -o StrictHostKeyChecking=no -o ConnectTimeout=30 -P "$SERVER_PORT" -i ~/.ssh/id_deploy landing_dist.tar.gz "$SERVER_USER@$SERVER_HOST:/tmp/landing_dist.tar.gz"
+
+      - name: Deploy to Nginx Webroot
+        env:
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_PORT: ${{ secrets.SERVER_PORT || 22 }}
+        run: |
+          ssh -o StrictHostKeyChecking=no -o ConnectTimeout=30 -p "$SERVER_PORT" -i ~/.ssh/id_deploy "$SERVER_USER@$SERVER_HOST" << 'EOF'
+            set -e
+            mkdir -p /var/www/unifit-landing
+            tar -xzf /tmp/landing_dist.tar.gz -C /var/www/unifit-landing
+            rm -f /tmp/landing_dist.tar.gz
+            chmod -R 755 /var/www/unifit-landing
+            nginx -t && systemctl reload nginx
+            echo "==> unifit-landing deployed successfully!"
+          EOF

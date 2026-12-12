@@ -1,0 +1,1582 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>یونی‌فیت | سامانه هوشمند تمرینات ورزشی و بازسازی مفاصل</title>
+    <meta name="description" content="یونی‌فیت (UNIFIT)؛ اپلیکیشن تخصصی تمرینات ورزشی، تقویت زانو و کمر، بازسازی مفاصل و برنامه‌ریزی هوشمند زیر نظر مربی اختصاصی آرمین فکری." />
+    <meta name="keywords" content="یونی‌فیت, یونی فیت, UNIFIT, تمرین بدون درد, زانو درد, تقویت زانو, بازسازی مفاصل, برنامه تمرینی آنلاین, مربی ورزشی آنلاین, آرمین فکری, اپلیکیشن ورزشی" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://unifitapp.ir/" />
+    <meta name="enamad" content="59034351" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fa_IR" />
+    <meta property="og:site_name" content="یونی‌فیت | UNIFIT" />
+    <meta property="og:title" content="یونی‌فیت | سامانه هوشمند تمرینات ورزشی و بازسازی مفاصل" />
+    <meta property="og:description" content="برنامه‌های علمی تمرین بدون درد زانو و کمر، ویدیوی آموزشی، تایمر هوشمند و نظارت مربی اختصاصی در وب‌اپ و اپلیکیشن اندروید یونی‌فیت." />
+    <meta property="og:url" content="https://unifitapp.ir/" />
+    <meta property="og:image" content="https://unifitapp.ir/assets/hero.png" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="یونی‌فیت | سامانه هوشمند تمرینات ورزشی و بازسازی مفاصل" />
+    <meta name="twitter:description" content="برنامه‌های علمی تمرین بدون درد زانو و کمر، ویدیوی آموزشی، تایمر هوشمند و نظارت مربی اختصاصی." />
+    <meta name="twitter:image" content="https://unifitapp.ir/assets/hero.png" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "یونی‌فیت | UNIFIT",
+      "alternateName": ["UNIFIT", "یونی فیت"],
+      "url": "https://unifitapp.ir/",
+      "description": "سامانه هوشمند تمرینات ورزشی، تقویت مفاصل و برنامه‌ریزی تمرینی زیر نظر مربی اختصاصی",
+      "inLanguage": "fa-IR"
+    }
+    </script>
+    <link rel="icon" type="image/png" href="assets/unifit-logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        :root {
+            --bg: #0b0e14;
+            --bg-elevated: #111620;
+            --card: #121722;
+            --border: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(59, 130, 246, 0.45);
+            --text: #f3f4f6;
+            --muted: #9ca3af;
+            --sky: #3b82f6;
+            --blue: #2563eb;
+            --blue-hover: #1d4ed8;
+            --emerald: #2563eb;
+            --amber: #f59e0b;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; overflow-x: clip; max-width: 100%; }
+        body {
+            font-family: 'Vazirmatn', Tahoma, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            overflow-x: clip;
+            max-width: 100%;
+            padding-top: 74px;
+        }
+        section[id] { scroll-margin-top: 92px; }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 1180px;
+            margin: 0 auto;
+            padding: 0 22px;
+        }
+
+        /* Navbar */
+        .navbar-wrap {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            width: 100%;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(11, 14, 20, 0.9);
+            border-bottom: 1px solid var(--border);
+        }
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 0;
+        }
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: var(--text);
+        }
+        .brand img {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            box-shadow: 0 0 20px rgba(14, 165, 233, 0.25);
+        }
+        .brand-title { font-size: 1.2rem; font-weight: 900; letter-spacing: -0.02em; display: block; }
+        .brand-sub { font-size: 0.72rem; color: var(--muted); display: block; }
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 22px;
+        }
+        .nav-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid transparent;
+            transition: color 0.2s, background 0.2s, border-color 0.2s;
+        }
+        .nav-links a svg {
+            width: 17px;
+            height: 17px;
+            color: var(--sky);
+            flex-shrink: 0;
+            transition: transform 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--text);
+            background: rgba(56, 189, 248, 0.08);
+            border-color: rgba(56, 189, 248, 0.25);
+        }
+        .nav-links a:hover svg {
+            transform: scale(1.1);
+        }
+        .nav-cta {
+            background: var(--blue);
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 18px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+            transition: background 0.2s, transform 0.2s;
+            white-space: nowrap;
+        }
+        .nav-cta:hover { background: var(--blue-hover); transform: translateY(-1px); }
+
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible { opacity: 1; transform: translateY(0); }
+
+        /* Hero */
+        .hero {
+            display: grid;
+            grid-template-columns: 1.12fr 0.88fr;
+            gap: 44px;
+            align-items: center;
+            padding: 58px 0 44px;
+        }
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: rgba(16, 185, 129, 0.12);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            color: #34d399;
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        .pill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #34d399;
+            box-shadow: 0 0 10px #34d399;
+            animation: pulse 1.8s infinite;
+        }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.3); } }
+        .hero h1 {
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            font-weight: 900;
+            line-height: 1.28;
+            margin-bottom: 18px;
+        }
+        .gradient-text {
+            color: #3b82f6;
+        }
+        .hero-desc {
+            color: var(--muted);
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+            max-width: 570px;
+        }
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 32px;
+        }
+        .hero-actions-main {
+            max-width: 520px;
+            margin-bottom: 18px;
+        }
+        .btn-hero-full {
+            width: 100%;
+            justify-content: space-between;
+            padding: 15px 22px;
+            border-radius: 10px;
+        }
+        .btn-hero-badge {
+            background: rgba(255, 255, 255, 0.16);
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        .btn-primary {
+            background: var(--blue);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+            transition: background 0.2s ease, transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-primary:hover {
+            background: var(--blue-hover);
+            transform: translateY(-2px);
+        }
+        .btn-glass {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 14px 24px;
+            border-radius: 14px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: border-color 0.2s, background 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-glass:hover { border-color: var(--sky); background: rgba(56, 189, 248, 0.08); }
+        .btn-download {
+            background: #dc2626;
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+            transition: background 0.2s ease, transform 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        .btn-download:hover {
+            background: #b91c1c;
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            max-width: 520px;
+        }
+        .stat-box {
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 14px 16px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+        .stat-val { font-size: 1.35rem; font-weight: 900; color: var(--sky); display: block; }
+        .stat-lbl { font-size: 0.78rem; color: var(--muted); }
+
+        /* Hero Visual Card with 3D hover */
+        .hero-visual {
+            position: relative;
+            perspective: 1000px;
+        }
+        .hero-frame {
+            position: relative;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 12px;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6);
+            transition: transform 0.35s ease;
+        }
+        .hero-visual:hover .hero-frame { transform: rotateY(-3deg) rotateX(2deg) translateY(-4px); }
+        .hero-frame img {
+            width: 100%;
+            height: auto;
+            border-radius: 20px;
+            display: block;
+            object-fit: contain;
+        }
+        .floating-chip {
+            position: absolute;
+            background: rgba(10, 15, 28, 0.9);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            border-radius: 14px;
+            padding: 10px 14px;
+            font-size: 0.82rem;
+            font-weight: 700;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.45);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: floatChip 4s ease-in-out infinite alternate;
+        }
+        .chip-top { top: 24px; left: -16px; color: #38bdf8; }
+        .chip-bottom { bottom: 26px; right: -16px; color: #34d399; border-color: rgba(16, 185, 129, 0.4); animation-delay: -2s; }
+        @keyframes floatChip { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
+
+        /* Section Common */
+        .section { padding: 62px 0; }
+        .section-head {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto 38px;
+        }
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #60a5fa;
+            margin-bottom: 8px;
+        }
+        .section-head h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 900; margin-bottom: 10px; }
+        .section-head p { color: var(--muted); font-size: 0.98rem; }
+
+        /* Interactive Tabs + Scrollable Showcase */
+        .tabs-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 28px;
+        }
+        .tab-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: rgba(15, 23, 42, 0.75);
+            border: 1px solid var(--border);
+            color: var(--muted);
+            padding: 11px 22px;
+            border-radius: 14px;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+        .tab-btn svg {
+            width: 18px;
+            height: 18px;
+            color: var(--sky);
+            flex-shrink: 0;
+            transition: transform 0.25s ease;
+        }
+        .tab-btn:hover svg,
+        .tab-btn.active svg {
+            transform: scale(1.1);
+        }
+        .tab-btn:hover { color: var(--text); border-color: rgba(59, 130, 246, 0.45); }
+        .tab-btn.active {
+            background: #1a2234;
+            border-color: var(--blue);
+            color: #fff;
+        }
+        .tab-panel { display: none; animation: fadeSlide 0.4s ease; }
+        .tab-panel.active { display: block; }
+        @keyframes fadeSlide { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Single-Slide Interactive Showcase (Mouse Drag, Wheel, Auto-Play, Dots — No Arrows) */
+        .slider-stage {
+            position: relative;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 26px;
+            overflow: hidden;
+            cursor: grab;
+            user-select: none;
+            touch-action: pan-y;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+        }
+        .slider-stage:active { cursor: grabbing; }
+        .slider-stage img {
+            -webkit-user-drag: none;
+            user-drag: none;
+            pointer-events: none;
+        }
+        .slider-stage:active { cursor: grabbing; }
+        .slides-viewport {
+            display: flex;
+            transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            direction: ltr;
+        }
+        .slide-item {
+            flex: 0 0 100%;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 360px 1fr;
+            align-items: center;
+            gap: 32px;
+            padding: 28px;
+            direction: rtl;
+        }
+        .slide-media {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 360px;
+            aspect-ratio: 4 / 5;
+            margin: 0 auto;
+            background: rgba(6, 9, 19, 0.55);
+        }
+        .slide-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            display: block;
+            transition: transform 0.7s ease;
+        }
+        .slider-stage:hover .slide-media img { transform: scale(1.04); }
+        .prog-tag {
+            position: absolute;
+            top: 14px;
+            right: 14px;
+            background: rgba(6, 9, 19, 0.82);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            color: #38bdf8;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+        }
+        .slide-info { padding: 10px 6px; }
+        .slide-info h3 { font-size: 1.55rem; font-weight: 900; margin-bottom: 12px; }
+        .slide-info p { font-size: 1rem; color: #cbd5e1; margin-bottom: 18px; line-height: 1.9; }
+        .slide-bullets { list-style: none; display: grid; gap: 8px; color: var(--muted); font-size: 0.9rem; }
+        .slider-dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            padding: 0 0 20px;
+        }
+        .dot-btn {
+            width: 10px;
+            height: 10px;
+            border-radius: 999px;
+            border: none;
+            background: rgba(148, 163, 184, 0.35);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        .dot-btn.active {
+            width: 32px;
+            background: var(--blue);
+        }
+
+        /* Detailed Feature Split Panel (Tabs 2 & 3) */
+        .split-panel {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            gap: 28px;
+            align-items: center;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 28px;
+        }
+        .split-panel img {
+            width: 100%;
+            max-width: 340px;
+            aspect-ratio: 4 / 5;
+            border-radius: 18px;
+            object-fit: contain;
+            margin: 0 auto;
+            display: block;
+        }
+        .check-list { list-style: none; display: grid; gap: 12px; margin-top: 16px; }
+        .check-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+        .check-badge {
+            flex-shrink: 0;
+            width: 24px;
+            height: 24px;
+            border-radius: 8px;
+            background: rgba(16, 185, 129, 0.16);
+            color: #34d399;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 0.8rem;
+            margin-top: 2px;
+        }
+
+        /* Plans Grid */
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .plan-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 26px;
+            position: relative;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .plan-card:hover { transform: translateY(-6px); border-color: var(--sky); }
+        .plan-card.popular {
+            border-color: rgba(56, 189, 248, 0.55);
+            background: linear-gradient(180deg, rgba(14, 165, 233, 0.12), rgba(17, 25, 42, 0.9));
+        }
+        .plan-ribbon {
+            position: absolute;
+            top: -12px;
+            left: 20px;
+            background: linear-gradient(90deg, #0ea5e9, #10b981);
+            color: #fff;
+            padding: 3px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 800;
+        }
+        .plan-card h3 { font-size: 1.2rem; font-weight: 900; margin-bottom: 6px; }
+        .plan-sub { font-size: 0.85rem; color: var(--muted); margin-bottom: 18px; }
+        .plan-features { list-style: none; display: grid; gap: 10px; margin-bottom: 22px; font-size: 0.88rem; color: #cbd5e1; }
+
+        /* Video Section */
+        .video-shell {
+            display: grid;
+            grid-template-columns: 340px 1fr;
+            align-items: center;
+            gap: 32px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 26px;
+            max-width: 960px;
+            margin: 0 auto;
+            box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+        }
+        .video-frame {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.25);
+            background: #000;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+        .video-play-overlay {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(6, 9, 19, 0.28);
+            transition: opacity 0.25s ease;
+            pointer-events: none;
+        }
+        .video-play-badge {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, 0.94);
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .video-shell:hover .video-play-badge {
+            transform: scale(1.08);
+        }
+        .video-play-badge svg {
+            width: 28px;
+            height: 28px;
+            fill: #fff;
+            margin-left: 3px;
+        }
+        .video-frame.is-playing .video-play-overlay {
+            opacity: 0;
+        }
+        .video-frame video {
+            width: 100%;
+            aspect-ratio: 9 / 16;
+            object-fit: cover;
+            display: block;
+            background: #000;
+        }
+        .video-aside h3 {
+            font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+            font-weight: 900;
+            margin-bottom: 12px;
+        }
+        .video-aside p {
+            color: #cbd5e1;
+            font-size: 0.96rem;
+            line-height: 1.85;
+            margin-bottom: 18px;
+        }
+        .video-highlights {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .video-highlights li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #e2e8f0;
+            font-size: 0.92rem;
+        }
+        .video-caption {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+            margin-top: 12px;
+        }
+
+        /* 3-Step Quick Start Strip */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+        .step-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 24px 22px;
+            transition: transform 0.25s ease, border-color 0.25s ease;
+        }
+        .step-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+        }
+        .step-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: rgba(37, 99, 235, 0.14);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+            font-weight: 800;
+            font-size: 0.95rem;
+            margin-bottom: 14px;
+        }
+        .step-card h3 {
+            font-size: 1.05rem;
+            font-weight: 800;
+            margin-bottom: 8px;
+        }
+        .step-card p {
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.75;
+        }
+
+        /* Final CTA */
+        .cta-banner {
+            background: var(--card);
+            border: 1px solid rgba(59, 130, 246, 0.28);
+            border-radius: 20px;
+            padding: 42px 28px;
+            text-align: center;
+            margin: 12px 0 50px;
+        }
+        #how-it-works {
+            padding-bottom: 24px;
+        }
+        .cta-banner h2 { font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 900; margin-bottom: 10px; }
+        .cta-banner p { color: #cbd5e1; max-width: 580px; margin: 0 auto 24px; }
+
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 26px 0;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 920px) {
+            body { padding-top: 108px; }
+            section[id] { scroll-margin-top: 120px; }
+            .container { padding: 0 16px; }
+            .navbar { flex-wrap: wrap; gap: 10px; padding: 10px 0; }
+            .nav-links {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 6px;
+                padding-top: 8px;
+                border-top: 1px solid rgba(255, 255, 255, 0.06);
+            }
+            .nav-links a { padding: 5px 10px; font-size: 0.78rem; white-space: nowrap; gap: 5px; }
+            .nav-links a svg { width: 15px; height: 15px; }
+            .hero, .split-panel, .plans-grid, .slide-item, .steps-grid, .video-shell { grid-template-columns: 1fr; }
+            .video-shell { padding: 18px; gap: 22px; }
+            .video-frame { max-width: 320px; }
+            .video-aside { text-align: center; }
+            .video-highlights li { justify-content: center; }
+            .slide-media { max-width: 320px; }
+            .hero { text-align: center; padding-top: 24px; }
+            .hero-desc, .hero-stats, .hero-actions-main { margin-left: auto; margin-right: auto; }
+            .hero-actions { justify-content: center; }
+            .chip-top { left: 10px; }
+            .chip-bottom { right: 10px; }
+        }
+        @media (max-width: 640px) {
+            .tabs-bar {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 6px;
+                background: rgba(15, 23, 42, 0.72);
+                border: 1px solid var(--border);
+                border-radius: 16px;
+                padding: 5px;
+                margin-bottom: 20px;
+            }
+            .tab-btn {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                gap: 5px;
+                padding: 9px 6px;
+                border-radius: 12px;
+                font-size: 0.72rem;
+                line-height: 1.35;
+                border-color: transparent;
+                background: transparent;
+            }
+            .tab-btn svg {
+                width: 17px;
+                height: 17px;
+            }
+            .tab-btn.active {
+                box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
+            }
+        }
+        @media (max-width: 520px) {
+            .brand img { width: 38px; height: 38px; }
+            .brand-title { font-size: 1.05rem; }
+            .brand-sub { display: none; }
+            .nav-cta { padding: 8px 14px; font-size: 0.8rem; }
+            .hero-stats { gap: 8px; }
+            .stat-box { padding: 10px 8px; }
+            .stat-box strong { font-size: 1.05rem; }
+            .stat-box span { font-size: 0.7rem; }
+            .btn-hero-full { padding: 14px 18px; font-size: 0.94rem; }
+            .btn-hero-badge { font-size: 0.74rem; padding: 4px 10px; }
+        }
+        /* Back to Top Button (Right Side above Support Button) */
+        .back-to-top-btn {
+            position: fixed;
+            bottom: 82px;
+            right: 24px;
+            z-index: 60;
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            border: 1px solid rgba(56, 189, 248, 0.4);
+            background: rgba(15, 23, 42, 0.85);
+            color: var(--sky);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(10px);
+            transition: opacity 0.25s ease, visibility 0.25s ease, transform 0.25s ease, background 0.2s, border-color 0.2s;
+        }
+        .back-to-top-btn.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .back-to-top-btn:hover {
+            background: var(--blue);
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        .back-to-top-btn svg {
+            width: 20px;
+            height: 20px;
+        }
+        @media (max-width: 640px) {
+            .back-to-top-btn {
+                bottom: 70px;
+                right: 16px;
+                width: 42px;
+                height: 42px;
+            }
+        }
+
+        /* Enlarged Video Lightbox Modal */
+        .video-lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100dvh;
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: rgba(4, 7, 15, 0.88);
+            backdrop-filter: blur(14px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .video-lightbox.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .video-lightbox-box {
+            position: relative;
+            width: min(440px, 92vw);
+            max-height: 90vh;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: #000;
+            box-shadow: 0 30px 90px rgba(0, 0, 0, 0.8);
+            transform: scale(0.94);
+            transition: transform 0.25s ease;
+        }
+        .video-lightbox.open .video-lightbox-box {
+            transform: scale(1);
+        }
+        .video-lightbox-box video {
+            width: 100%;
+            max-height: 88vh;
+            aspect-ratio: 9 / 16;
+            object-fit: contain;
+            display: block;
+            background: #000;
+            cursor: pointer;
+        }
+        .video-lightbox-close {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            z-index: 5;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            background: rgba(15, 23, 42, 0.78);
+            color: #fff;
+            font-size: 1.25rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+            transition: background 0.2s, transform 0.2s;
+        }
+        .video-lightbox-close:hover {
+            background: rgba(239, 68, 68, 0.85);
+            transform: scale(1.06);
+        }
+
+        /* Floating Support Phone Button */
+        .floating-support-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 60;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 18px;
+            border-radius: 12px;
+            background: var(--blue);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: #fff;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+        .floating-support-btn:hover {
+            transform: translateY(-2px);
+            background: var(--blue-hover);
+        }
+        .floating-support-btn svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+            flex-shrink: 0;
+        }
+        @media (max-width: 640px) {
+            .floating-support-btn {
+                bottom: 16px;
+                right: 16px;
+                padding: 10px 18px;
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar-wrap">
+        <div class="container navbar">
+            <a href="#" class="brand">
+                <img src="assets/unifit-logo.png" alt="Unifit Logo" />
+                <div>
+                    <span class="brand-title">یونی‌فیت | UNIFIT</span>
+                    <span class="brand-sub">سامانه هوشمند تمرینات ورزشی و سلامت مفاصل</span>
+                </div>
+            </a>
+            <nav class="nav-links">
+                <a href="#intro-video">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/>
+                    </svg>
+                    <span>فیلم معرفی</span>
+                </a>
+                <a href="#showcase">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                        <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                        <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                    </svg>
+                    <span>معرفی و برنامه‌ها</span>
+                </a>
+                <a href="#how-it-works">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"/>
+                        <circle cx="12" cy="11" r="2.2"/>
+                    </svg>
+                    <span>مسیر شروع</span>
+                </a>
+            </nav>
+            <a href="https://app.unifitapp.ir/" class="nav-cta">ورود به وب‌اپلیکیشن</a>
+        </div>
+    </div>
+
+    <main class="container">
+        <!-- HERO -->
+        <section class="hero">
+            <div class="reveal visible">
+                <span class="pill-badge">
+                    <span class="pill-dot"></span>
+                    نسخه رسمی سامانه و اپلیکیشن یونی‌فیت
+                </span>
+                <h1>تمرین علمی، بازسازی مفاصل و قدرت واقعی با <span class="gradient-text">یونی‌فیت</span></h1>
+                <p class="hero-desc">
+                    یونی‌فیت یک اکوسیستم کامل تمرین ورزشی است: از برنامه‌های سطح صفر ضد درد زانو و کمر تا برنامه‌های حرفه‌ای رشته‌های ورزشی، همراه با ویدیوی آموزشی، تایمر هوشمند و مربی اختصاصی.
+                </p>
+                <div class="hero-actions hero-actions-main">
+                    <a href="https://app.unifitapp.ir/" class="btn-primary btn-hero-full">
+                        <span>شروع تمرین آنلاین</span>
+                        <span class="btn-hero-badge">رایگان برای سطح صفر</span>
+                    </a>
+                    <a href="assets/Unifit-latest.apk" download="Unifit-latest.apk" class="btn-download btn-hero-full">
+                        <span style="display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M12 3v12"/>
+                                <path d="M7 10l5 5 5-5"/>
+                                <path d="M5 21h14"/>
+                            </svg>
+                            <span>دانلود اپلیکیشن اندروید</span>
+                        </span>
+                        <span class="btn-hero-badge" style="white-space: nowrap;">APK • ۱.۶ مگابایت</span>
+                    </a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-box">
+                        <span class="stat-val" dir="ltr">۱۵+</span>
+                        <span class="stat-lbl">برنامه تخصصی ورزشی</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-val">۱ به ۱</span>
+                        <span class="stat-lbl">نظارت و اصلاح فرم مربی</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-val">۶ حرکت</span>
+                        <span class="stat-lbl">شروع کاملاً رایگان</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual reveal visible">
+                <div class="hero-frame">
+                    <img src="assets/hero.png" alt="آرمین فکری - مربی رسمی یونی‌فیت" />
+                </div>
+            </div>
+        </section>
+
+        <!-- INTRO VIDEO SECTION -->
+        <section id="intro-video" class="section reveal">
+            <div class="section-head">
+                <span class="section-eyebrow">ویدیوی معرفی</span>
+                <h2>معرفی کامل سیستم تمرینی یونی‌فیت</h2>
+                <p>آشنایی با فلسفه تمرین بدون درد، محیط اپلیکیشن و نحوه کار با برنامه‌ها</p>
+            </div>
+            <div id="intro-video-card" class="video-shell">
+                <div id="intro-video-frame" class="video-frame">
+                    <video id="intro-video-player" playsinline preload="metadata" poster="assets/hero.png">
+                        <source src="assets/intro-video.mp4?v=3" type="video/mp4" />
+                        مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
+                    </video>
+                    <div class="video-play-overlay" aria-hidden="true">
+                        <div class="video-play-badge">
+                            <svg viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="video-aside">
+                    <h3>کلیپ معرفی سامانه هوشمند یونی‌فیت</h3>
+                    <p>
+                        در این ویدیوی کوتاه با نحوه کار اپلیکیشن یونی‌فیت، ساختار علمی تمرینات برای تقویت مفاصل و دسترسی سریع به برنامه‌های آموزشی آشنا می‌شوید.
+                    </p>
+                    <ul class="video-highlights" style="margin-bottom: 0;">
+                        <li><span class="check-badge">✓</span> نمایش محیط واقعی اپلیکیشن و برنامه‌های تمرینی</li>
+                        <li><span class="check-badge">✓</span> آموزش گام‌به‌گام حرکات همراه با تایمر هوشمند</li>
+                        <li><span class="check-badge">✓</span> قابل اجرا روی موبایل، تبلت و دسکتاپ بدون نیاز به نصب</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERACTIVE TABS & SCROLLABLE GALLERY -->
+        <section id="showcase" class="section reveal">
+            <div class="section-head">
+                <span class="section-eyebrow">معرفی بخش‌های اپلیکیشن</span>
+                <h2>هر آنچه برای تمرین اصولی نیاز دارید</h2>
+                <p>بین تب‌های زیر جابه‌جا شوید و برنامه‌ها و امکانات یونی‌فیت را مشاهده کنید</p>
+            </div>
+
+            <div class="tabs-bar">
+                <button class="tab-btn active" data-tab="tab-programs">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6.5 6.5h11v11h-11z"/>
+                        <path d="M3 10v4M21 10v4M9 3h6M9 21h6"/>
+                    </svg>
+                    <span>گالری برنامه‌های تمرینی</span>
+                </button>
+                <button class="tab-btn" data-tab="tab-coaching">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M15 10l4.553-2.276A1 1 0 0 1 21 8.618v6.764a1 1 0 0 1-1.447.894L15 14v-4z"/>
+                        <rect x="3" y="6" width="12" height="12" rx="2.5"/>
+                    </svg>
+                    <span>مربی اختصاصی و اصلاح فرم</span>
+                </button>
+                <button class="tab-btn" data-tab="tab-tools">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="13" r="8"/>
+                        <path d="M12 9v4l2.5 2.5"/>
+                        <path d="M9 2h6"/>
+                    </svg>
+                    <span>تایمر هوشمند و دانشنامه</span>
+                </button>
+            </div>
+
+            <!-- TAB 1: Single-Slide Mouse Wheel / Drag / Auto Showcase -->
+            <div id="tab-programs" class="tab-panel active">
+                <div id="slider-stage" class="slider-stage">
+                    <div id="slides-viewport" class="slides-viewport">
+                        <article class="slide-item">
+                            <div class="slide-media">
+                                <img src="assets/knee-ability-zero.jpg?v=2" alt="UNIFIT ZERO" />
+                                <span class="prog-tag">سطح صفر • کاملاً رایگان</span>
+                            </div>
+                            <div class="slide-info">
+                                <h3>UNIFIT ZERO — شروع بدون درد</h3>
+                                <p>طراحی‌شده برای افرادی که می‌خواهند بدون وزنه و تجهیزات، تاندون‌ها و عضلات محافظ زانو و مچ پا را تقویت کنند و دردهای روزمره را از بین ببرند.</p>
+                                <ul class="slide-bullets">
+                                    <li>✓ ۶ حرکت پایه ضد درد با تایمر هوشمند</li>
+                                    <li>✓ قابل اجرا در خانه بدون نیاز به باشگاه</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <article class="slide-item">
+                            <div class="slide-media">
+                                <img src="assets/atg-basics.jpg?v=2" alt="UNIFIT BASICS" />
+                                <span class="prog-tag">استاندارد</span>
+                            </div>
+                            <div class="slide-info">
+                                <h3>UNIFIT BASICS — ساخت پایه حرکتی</h3>
+                                <p>برنامه‌های استاندارد و علمی برای افزایش کنترل بدن، بهبود تعادل لگن و رسیدن به دامنه حرکتی کامل مفاصل در تمام زوایا.</p>
+                                <ul class="slide-bullets">
+                                    <li>✓ ویدیوی آموزشی کوتاه برای هر حرکت</li>
+                                    <li>✓ ثبت دقیق وزنه‌ها، تکرارها و پیشرفت هفتگی</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <article class="slide-item">
+                            <div class="slide-media">
+                                <img src="assets/hero.png" alt="UNIFIT PRO" />
+                                <span class="prog-tag">حرفه‌ای</span>
+                            </div>
+                            <div class="slide-info">
+                                <h3>UNIFIT PRO — قدرت و آمادگی پیشرفته</h3>
+                                <p>حرکت‌های پیشرفته با وزنه برای حداکثر قدرت پایین‌تنه، تقویت عمیق کمر و آمادگی کامل در سطح ورزشکاران حرفه‌ای.</p>
+                                <ul class="slide-bullets">
+                                    <li>✓ برنامه‌ریزی پیشرونده متناسب با رکوردهای شما</li>
+                                    <li>✓ نظارت و اصلاح فرم حرکت توسط مربی اختصاصی</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <article class="slide-item">
+                            <div class="slide-media">
+                                <img src="assets/pylo-workout.jpg?v=2" alt="UNIFIT PLYO & SPORTS" />
+                                <span class="prog-tag">رشته‌های ورزشی</span>
+                            </div>
+                            <div class="slide-info">
+                                <h3>UNIFIT SPORTS — فوتبال، رزمی، بسکتبال و والیبال</h3>
+                                <p>برنامه‌های تخصصی رشته‌های ورزشی برای افزایش ارتفاع پرش، سرعت انفجاری، چابکی و پیشگیری از آسیب رباط صلیبی.</p>
+                                <ul class="slide-bullets">
+                                    <li>✓ سازگار با فصل مسابقات و دوره ریکاوری</li>
+                                    <li>✓ تمرین‌های پلایومتریک ایمن برای مفاصل</li>
+                                </ul>
+                            </div>
+                        </article>
+
+                        <article class="slide-item">
+                            <div class="slide-media">
+                                <img src="assets/sled-class.jpg?v=2" alt="CORRECTIVE EXERCISE" />
+                                <span class="prog-tag">حرکات اصلاحی</span>
+                            </div>
+                            <div class="slide-info">
+                                <h3>CORRECTIVE & MOBILITY — حرکات اصلاحی</h3>
+                                <p>جلسات هدفمند برای بهبود حرکت، ریکاوری پس از آسیب‌دیدگی و محافظت اصولی از ستون فقرات و زانوها.</p>
+                                <ul class="slide-bullets">
+                                    <li>✓ رگرسیون‌های ایمن برای اجرای کاملاً بدون درد</li>
+                                    <li>✓ مناسب برای استفاده در انتهای تمرین روزمره</li>
+                                </ul>
+                            </div>
+                        </article>
+                    </div>
+                    <div id="slider-dots" class="slider-dots"></div>
+                </div>
+            </div>
+
+            <!-- TAB 2: Coaching -->
+            <div id="tab-coaching" class="tab-panel">
+                <div class="split-panel">
+                    <div>
+                        <span class="section-eyebrow">ارتباط مستقیم با مربی</span>
+                        <h3>ارسال ویدیو و دریافت اصلاح فرم دقیق</h3>
+                        <p style="color: var(--muted); margin-top: 8px;">
+                            در یونی‌فیت شما تنها تمرین نمی‌کنید؛ هر زمان در اجرای حرکتی تردید داشتید، فیلم حرکت را مستقیماً در چت اپلیکیشن برای مربی ارسال می‌کنید.
+                        </p>
+                        <ul class="check-list">
+                            <li><span class="check-badge">✓</span> ارسال پیام متنی، صوتی و ویدیوی اجرای حرکت داخل اپ</li>
+                            <li><span class="check-badge">✓</span> بازخورد تخصصی مربی و پیشنهاد حرکت جایگزین بدون درد</li>
+                            <li><span class="check-badge">✓</span> پشتیبانی اختصاصی تیکت‌ها و چت آنلاین لحظه‌ای</li>
+                            <li><span class="check-badge">✓</span> امکان جلسات زنده هفتگی در پلن VIP اختصاصی</li>
+                        </ul>
+                    </div>
+                    <img src="assets/atg-muscle.jpg?v=2" alt="مربیگری اختصاصی یونی‌فیت" />
+                </div>
+            </div>
+
+            <!-- TAB 3: Tools & Articles -->
+            <div id="tab-tools" class="tab-panel">
+                <div class="split-panel">
+                    <div>
+                        <span class="section-eyebrow">ابزارهای هوشمند + دانشنامه</span>
+                        <h3>تایمر تمرین، ثبت پیشرفت و مقالات علمی</h3>
+                        <p style="color: var(--muted); margin-top: 8px;">
+                            طراحی‌شده برای موبایل و استفاده راحت در باشگاه؛ بدون نیاز به دفترچه یا تایمر جداگانه.
+                        </p>
+                        <ul class="check-list">
+                            <li><span class="check-badge">✓</span> ویدیوی آموزشی کوتاه و واضح برای هر حرکت تمرینی</li>
+                            <li><span class="check-badge">✓</span> تایمر هوشمند ست‌ها و استراحت به همراه ثبت وزنه و تکرار</li>
+                            <li><span class="check-badge">✓</span> دانشنامه مقالات تخصصی بیومکانیک زانو، لگن و ستون فقرات</li>
+                            <li><span class="check-badge">✓</span> پشتیبانی کامل از زبان فارسی، انگلیسی و عربی</li>
+                        </ul>
+                    </div>
+                    <img src="assets/atg-program-clean.jpg?v=2" alt="ابزارهای هوشمند یونی‌فیت" />
+                </div>
+            </div>
+        </section>
+
+        <!-- QUICK START 3 STEPS -->
+        <section id="how-it-works" class="section reveal">
+            <div class="section-head">
+                <span class="section-eyebrow">شروع سریع و آسان</span>
+                <h2>مسیر تمرین شما در ۳ قدم ساده</h2>
+                <p>بدون نیاز به نصب ابزار اضافی؛ همه چیز از انتخاب برنامه تا اصلاح فرم در یکجا آماده است</p>
+            </div>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">۱</div>
+                    <h3>ورود و انتخاب سطح</h3>
+                    <p>با یک کلیک وارد وب‌اپ شوید و بدون نیاز به تجهیزات، با برنامه رایگان سطح صفر (Knee Ability Zero) شروع کنید.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">۲</div>
+                    <h3>تمرین با ویدیو و تایمر</h3>
+                    <p>هر حرکت دارای ویدیوی آموزشی کوتاه، تایمر هوشمند استراحت و بخش ثبت دقیق وزنه‌ها و تکرارهای هفتگی است.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">۳</div>
+                    <h3>اصلاح فرم توسط مربی</h3>
+                    <p>ویدیوی اجرای حرکت خود را داخل چت اپ ارسال کنید و بازخورد تخصصی مربی برای تمرین ایمن و بدون درد بگیرید.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA BANNER -->
+        <section class="cta-banner reveal">
+            <h2>آماده شروع تمرین علمی و بدون درد هستید؟</h2>
+            <p>همین الان وارد نسخه وب‌اپلیکیشن یونی‌فیت شوید یا نسخه اندروید را اجرا کنید و اولین جلسه خود را رایگان انجام دهید.</p>
+            <div class="hero-actions" style="justify-content: center; margin-bottom: 0;">
+                <a href="https://app.unifitapp.ir/" class="btn-primary">ورود مستقیم به یونی‌فیت</a>
+                <a href="assets/Unifit-latest.apk" download="Unifit-latest.apk" class="btn-download" style="padding: 14px 26px;">دانلود اپلیکیشن اندروید</a>
+                <a href="https://app.unifitapp.ir/startup" class="btn-glass" style="border-radius: 10px; padding: 14px 26px;">شروع رایگان (سطح صفر)</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="container">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px;">
+            <span>© ۲۰۲۵ یونی‌فیت (UNIFIT) — تمامی حقوق محفوظ است</span>
+            <span style="opacity: 0.35;">|</span>
+            <a href="https://app.unifitapp.ir/terms" style="color: #60a5fa; text-decoration: none;">قوانین و حریم خصوصی</a>
+            <span style="opacity: 0.35;">|</span>
+            <a href="https://www.instagram.com/doctor.zano/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; color: #e2e8f0; text-decoration: none; font-weight: 600;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+                <span dir="ltr">@doctor.zano</span>
+            </a>
+        </div>
+        <div style="margin-top: 18px; display: flex; justify-content: center;">
+            <div style="background: rgba(255, 255, 255, 0.96); padding: 8px 12px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center;">
+                <a referrerpolicy='origin' target='_blank' href='https://trustseal.enamad.ir/?id=9174065&Code=OQSCtQLIO0xFgTDDOtDmrprxggU92UIS'><img referrerpolicy='origin' src='https://trustseal.enamad.ir/logo.aspx?id=9174065&Code=OQSCtQLIO0xFgTDDOtDmrprxggU92UIS' alt='' style='cursor:pointer' code='OQSCtQLIO0xFgTDDOtDmrprxggU92UIS'></a>
+            </div>
+        </div>
+    </footer>
+
+    <button id="back-to-top-btn" class="back-to-top-btn" type="button" title="بازگشت به بالا" aria-label="بازگشت به اول صفحه">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5"/>
+            <path d="M5 12l7-7 7 7"/>
+        </svg>
+    </button>
+
+    <a href="tel:09338127121" class="floating-support-btn" title="تماس با پشتیبانی" aria-label="تماس با پشتیبانی 09338127121">
+        <span dir="ltr">۰۹۳۳۸۱۲۷۱۲۱</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.46.57 3.58a1 1 0 0 1-.25 1.01l-2.2 2.2z"/>
+        </svg>
+    </a>
+
+    <div id="video-lightbox" class="video-lightbox" aria-hidden="true">
+        <div class="video-lightbox-box">
+            <button id="video-lightbox-close" class="video-lightbox-close" type="button" aria-label="بستن ویدیو">×</button>
+            <video id="video-lightbox-player" playsinline webkit-playsinline preload="auto" poster="assets/hero.png">
+                <source src="assets/intro-video.mp4?v=3" type="video/mp4" />
+            </video>
+        </div>
+    </div>
+
+    <script>
+        // Interactive Tabs
+        document.querySelectorAll('.tab-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+                document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.tab).classList.add('active');
+            });
+        });
+
+        // Single-Slide Seamless Infinite Carousel (Mouse Wheel, Drag, Touch, Auto-play, Dots)
+        const stage = document.getElementById('slider-stage');
+        const viewport = document.getElementById('slides-viewport');
+        const dotsWrap = document.getElementById('slider-dots');
+        const slidesCount = viewport ? viewport.children.length : 0;
+        let trackIndex = 1;
+        let wheelLock = false;
+        let startX = 0;
+        let isDragging = false;
+
+        if (viewport && dotsWrap && slidesCount > 0) {
+            const firstClone = viewport.firstElementChild.cloneNode(true);
+            const lastClone = viewport.lastElementChild.cloneNode(true);
+            firstClone.setAttribute('aria-hidden', 'true');
+            lastClone.setAttribute('aria-hidden', 'true');
+            viewport.appendChild(firstClone);
+            viewport.insertBefore(lastClone, viewport.firstElementChild);
+
+            viewport.style.transition = 'none';
+            viewport.style.transform = `translateX(-${trackIndex * 100}%)`;
+            void viewport.offsetWidth;
+            viewport.style.transition = '';
+
+            for (let i = 0; i < slidesCount; i++) {
+                const dot = document.createElement('button');
+                dot.className = 'dot-btn' + (i === 0 ? ' active' : '');
+                dot.setAttribute('aria-label', 'اسلاید ' + (i + 1));
+                dot.addEventListener('click', () => {
+                    normalizeLoopPosition();
+                    goToSlide(i + 1);
+                });
+                dotsWrap.appendChild(dot);
+            }
+        }
+
+        function jumpWithoutAnimation(targetTrackIndex) {
+            if (!viewport) return;
+            viewport.style.transition = 'none';
+            trackIndex = targetTrackIndex;
+            viewport.style.transform = `translateX(-${trackIndex * 100}%)`;
+            void viewport.offsetWidth;
+            viewport.style.transition = '';
+        }
+
+        function normalizeLoopPosition() {
+            if (slidesCount === 0) return;
+            if (trackIndex <= 0) {
+                jumpWithoutAnimation(slidesCount);
+            } else if (trackIndex >= slidesCount + 1) {
+                jumpWithoutAnimation(1);
+            }
+        }
+
+        function goToSlide(targetTrackIndex) {
+            if (!viewport || slidesCount === 0) return;
+            trackIndex = Math.max(0, Math.min(slidesCount + 1, targetTrackIndex));
+            viewport.style.transform = `translateX(-${trackIndex * 100}%)`;
+            const realIndex = ((trackIndex - 1) % slidesCount + slidesCount) % slidesCount;
+            dotsWrap.querySelectorAll('.dot-btn').forEach((d, idx) => {
+                d.classList.toggle('active', idx === realIndex);
+            });
+        }
+
+        if (stage && viewport && slidesCount > 0) {
+            viewport.addEventListener('transitionend', (e) => {
+                if (e.target === viewport && e.propertyName === 'transform') {
+                    normalizeLoopPosition();
+                }
+            });
+
+            // Mouse wheel horizontal/vertical shift inside stage
+            stage.addEventListener('wheel', (e) => {
+                if (Math.abs(e.deltaX) > Math.abs(e.deltaY) || e.shiftKey) {
+                    e.preventDefault();
+                    if (wheelLock) return;
+                    wheelLock = true;
+                    normalizeLoopPosition();
+                    const dir = (e.deltaX || e.deltaY) > 0 ? 1 : -1;
+                    goToSlide(trackIndex + dir);
+                    setTimeout(() => { wheelLock = false; }, 450);
+                }
+            }, { passive: false });
+
+            // Smooth auto-advance every 5s (pauses on hover/touch)
+            let autoTimer = setInterval(() => {
+                normalizeLoopPosition();
+                goToSlide(trackIndex + 1);
+            }, 5000);
+            function resetAutoTimer() {
+                clearInterval(autoTimer);
+                autoTimer = setInterval(() => {
+                    normalizeLoopPosition();
+                    goToSlide(trackIndex + 1);
+                }, 5000);
+            }
+
+            // Mouse & Touch Drag with live visual follow
+            let dragDelta = 0;
+            function startDrag(clientX) {
+                normalizeLoopPosition();
+                isDragging = true;
+                startX = clientX;
+                dragDelta = 0;
+                viewport.style.transition = 'none';
+                clearInterval(autoTimer);
+            }
+            function moveDrag(clientX) {
+                if (!isDragging) return;
+                dragDelta = clientX - startX;
+                const stageWidth = stage.clientWidth || 1;
+                const offsetPercent = (dragDelta / stageWidth) * 100;
+                viewport.style.transform = `translateX(calc(-${trackIndex * 100}% + ${offsetPercent}%))`;
+            }
+            function endDrag() {
+                if (!isDragging) return;
+                isDragging = false;
+                viewport.style.transition = '';
+                if (Math.abs(dragDelta) > 40) {
+                    goToSlide(trackIndex + (dragDelta < 0 ? 1 : -1));
+                } else {
+                    goToSlide(trackIndex);
+                }
+                dragDelta = 0;
+                resetAutoTimer();
+            }
+
+            stage.addEventListener('dragstart', (e) => e.preventDefault());
+
+            // Mouse drag
+            stage.addEventListener('mousedown', (e) => {
+                if (e.button !== 0 || e.target.closest('.dot-btn')) return;
+                startDrag(e.clientX);
+            });
+            window.addEventListener('mousemove', (e) => moveDrag(e.clientX));
+            window.addEventListener('mouseup', endDrag);
+
+            // Touch swipe/drag (mobile)
+            stage.addEventListener('touchstart', (e) => {
+                if (e.target.closest('.dot-btn') || !e.touches[0]) return;
+                startDrag(e.touches[0].clientX);
+            }, { passive: true });
+            stage.addEventListener('touchmove', (e) => {
+                if (!isDragging || !e.touches[0]) return;
+                moveDrag(e.touches[0].clientX);
+            }, { passive: true });
+            stage.addEventListener('touchend', endDrag);
+            stage.addEventListener('touchcancel', endDrag);
+
+            stage.addEventListener('mouseenter', () => clearInterval(autoTimer));
+            stage.addEventListener('mouseleave', resetAutoTimer);
+        }
+
+        // Click anywhere on intro video card to open enlarged video lightbox and play
+        const introCard = document.getElementById('intro-video-card');
+        const introPlayer = document.getElementById('intro-video-player');
+        const lightbox = document.getElementById('video-lightbox');
+        const lightboxPlayer = document.getElementById('video-lightbox-player');
+        const lightboxClose = document.getElementById('video-lightbox-close');
+
+        function openVideoLightbox() {
+            if (!lightbox || !lightboxPlayer) return;
+            if (introPlayer && !introPlayer.paused) {
+                introPlayer.pause();
+            }
+            lightbox.classList.add('open');
+            lightbox.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            lightboxPlayer.play().catch(() => {});
+        }
+
+        function closeVideoLightbox() {
+            if (!lightbox || !lightboxPlayer) return;
+            lightboxPlayer.pause();
+            lightbox.classList.remove('open');
+            lightbox.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        if (introCard) {
+            introCard.addEventListener('click', openVideoLightbox);
+        }
+        if (lightboxPlayer) {
+            lightboxPlayer.addEventListener('click', (e) => {
+                e.stopPropagation();
+                if (lightboxPlayer.paused) {
+                    lightboxPlayer.play();
+                } else {
+                    lightboxPlayer.pause();
+                }
+            });
+        }
+        if (lightboxClose) {
+            lightboxClose.addEventListener('click', (e) => {
+                e.stopPropagation();
+                closeVideoLightbox();
+            });
+        }
+        if (lightbox) {
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    closeVideoLightbox();
+                }
+            });
+        }
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && lightbox && lightbox.classList.contains('open')) {
+                closeVideoLightbox();
+            }
+        });
+
+        // Scroll Reveal Observer
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Back to Top Button
+        const backToTopBtn = document.getElementById('back-to-top-btn');
+        if (backToTopBtn) {
+            window.addEventListener('scroll', () => {
+                backToTopBtn.classList.toggle('show', window.scrollY > 300);
+            }, { passive: true });
+            backToTopBtn.addEventListener('click', () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+        }
+    </script>
+</body>
+</html>
