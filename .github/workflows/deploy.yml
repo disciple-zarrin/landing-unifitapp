@@ -23,11 +23,10 @@ jobs:
 
       - name: Package Landing Site
         run: |
-          tar -czf landing_dist.tar.gz \
+          tar -czf /tmp/landing_dist.tar.gz \
             --exclude='.git' \
             --exclude='.github' \
             --exclude='.gitignore' \
-            --exclude='landing_dist.tar.gz' \
             .
 
       - name: Setup SSH Key
@@ -47,7 +46,7 @@ jobs:
           SERVER_HOST: ${{ secrets.SERVER_HOST }}
           SERVER_PORT: ${{ secrets.SERVER_PORT || 22 }}
         run: |
-          scp -o StrictHostKeyChecking=no -o ConnectTimeout=30 -P "$SERVER_PORT" -i ~/.ssh/id_deploy landing_dist.tar.gz "$SERVER_USER@$SERVER_HOST:/tmp/landing_dist.tar.gz"
+          scp -o StrictHostKeyChecking=no -o ConnectTimeout=30 -P "$SERVER_PORT" -i ~/.ssh/id_deploy /tmp/landing_dist.tar.gz "$SERVER_USER@$SERVER_HOST:/tmp/landing_dist.tar.gz"
 
       - name: Deploy to Nginx Webroot
         env:
