@@ -66,8 +66,142 @@
             overflow-x: clip;
             max-width: 100%;
             padding-top: 74px;
+            transition: background-color 0.25s ease, color 0.25s ease;
         }
         section[id] { scroll-margin-top: 92px; }
+
+        /* Light Theme (ATG Online Coaching inspired) */
+        [data-theme="light"] {
+            --bg: #f8fafc;
+            --bg-elevated: #ffffff;
+            --card: #ffffff;
+            --border: #e2e8f0;
+            --border-hover: rgba(37, 99, 235, 0.45);
+            --text: #111827;
+            --muted: #4b5563;
+            --sky: #2563eb;
+            --blue: #2563eb;
+            --blue-hover: #1d4ed8;
+        }
+        [data-theme="light"] .navbar-wrap {
+            background: rgba(255, 255, 255, 0.92);
+            border-bottom-color: #e2e8f0;
+        }
+        [data-theme="light"] .pill-badge {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: #1d4ed8;
+        }
+        [data-theme="light"] .stat-box,
+        [data-theme="light"] .video-shell,
+        [data-theme="light"] .slider-stage,
+        [data-theme="light"] .split-panel,
+        [data-theme="light"] .step-card,
+        [data-theme="light"] .cta-banner,
+        [data-theme="light"] .hero-frame {
+            background: #ffffff;
+            border-color: #e2e8f0;
+            box-shadow: 0 10px 28px rgba(15, 23, 42, 0.06);
+        }
+        [data-theme="light"] .slide-info p,
+        [data-theme="light"] .video-aside p,
+        [data-theme="light"] .cta-banner p,
+        [data-theme="light"] .video-highlights li,
+        [data-theme="light"] .check-list li {
+            color: #374151;
+        }
+        [data-theme="light"] .slide-bullets li {
+            color: #4b5563;
+        }
+        [data-theme="light"] .tab-btn {
+            background: #f1f5f9;
+            border-color: #e2e8f0;
+            color: #475569;
+        }
+        [data-theme="light"] .tab-btn:hover {
+            color: #111827;
+            border-color: #93c5fd;
+        }
+        [data-theme="light"] .tab-btn.active {
+            background: #2563eb;
+            border-color: #2563eb;
+            color: #ffffff;
+        }
+        [data-theme="light"] .tab-btn.active svg {
+            color: #ffffff;
+        }
+        [data-theme="light"] .btn-glass {
+            background: #ffffff;
+            border-color: #cbd5e1;
+            color: #111827;
+        }
+        [data-theme="light"] .btn-glass:hover {
+            background: #f1f5f9;
+            border-color: #2563eb;
+        }
+        [data-theme="light"] .dot-btn {
+            background: #cbd5e1;
+        }
+        [data-theme="light"] .dot-btn.active {
+            background: #2563eb;
+        }
+        [data-theme="light"] .back-to-top-btn {
+            background: #ffffff;
+            color: #2563eb;
+            border-color: #cbd5e1;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+        }
+        [data-theme="light"] .back-to-top-btn:hover {
+            background: #2563eb;
+            color: #ffffff;
+        }
+        [data-theme="light"] .nav-links {
+            border-top-color: #e2e8f0;
+        }
+        .footer-ig-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: #e2e8f0;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        [data-theme="light"] .footer-ig-link {
+            color: #111827;
+        }
+
+        /* Theme Toggle Button */
+        .nav-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .theme-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color 0.2s, background 0.2s, transform 0.2s;
+            white-space: nowrap;
+        }
+        .theme-toggle-btn:hover {
+            border-color: var(--blue);
+            transform: translateY(-1px);
+        }
+        .theme-toggle-btn svg {
+            width: 16px;
+            height: 16px;
+            color: var(--sky);
+            flex-shrink: 0;
+        }
 
         .container {
             position: relative;
@@ -799,8 +933,21 @@
             .tab-btn.active {
                 box-shadow: 0 4px 14px rgba(14, 165, 233, 0.25);
             }
+            [data-theme="light"] .tabs-bar {
+                background: #f1f5f9;
+                border-color: #e2e8f0;
+            }
+            [data-theme="light"] .tab-btn {
+                background: transparent;
+                border-color: transparent;
+            }
+            [data-theme="light"] .tab-btn.active {
+                background: #2563eb;
+                color: #ffffff;
+            }
         }
         @media (max-width: 520px) {
+            .theme-toggle-btn { padding: 7px 9px; font-size: 0.76rem; }
             .brand img { width: 38px; height: 38px; }
             .brand-title { font-size: 1.05rem; }
             .brand-sub { display: none; }
@@ -1007,7 +1154,19 @@
                     <span>مسیر شروع</span>
                 </a>
             </nav>
-            <a href="https://app.unifitapp.ir/" class="nav-cta">ورود به وب‌اپلیکیشن</a>
+            <div class="nav-actions">
+                <button id="theme-toggle-btn" class="theme-toggle-btn" type="button" aria-label="تغییر تم تیره و روشن">
+                    <svg id="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="4"/>
+                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+                    </svg>
+                    <svg id="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;" aria-hidden="true">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                    </svg>
+                    <span id="theme-toggle-label">Light</span>
+                </button>
+                <a href="https://app.unifitapp.ir/" class="nav-cta">ورود به وب‌اپلیکیشن</a>
+            </div>
         </div>
     </div>
 
@@ -1297,7 +1456,7 @@
             <span style="opacity: 0.35;">|</span>
             <a href="https://app.unifitapp.ir/terms" style="color: #60a5fa; text-decoration: none;">قوانین و حریم خصوصی</a>
             <span style="opacity: 0.35;">|</span>
-            <a href="https://www.instagram.com/doctor.zano/" target="_blank" rel="noopener noreferrer" style="display: inline-flex; align-items: center; gap: 6px; color: #e2e8f0; text-decoration: none; font-weight: 600;">
+            <a href="https://www.instagram.com/doctor.zano/" target="_blank" rel="noopener noreferrer" class="footer-ig-link">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
                     <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
@@ -1566,6 +1725,37 @@
             });
         }, { threshold: 0.12 });
         document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Dark / Light Theme Switcher
+        const themeBtn = document.getElementById('theme-toggle-btn');
+        const themeLabel = document.getElementById('theme-toggle-label');
+        const sunIcon = document.getElementById('theme-icon-sun');
+        const moonIcon = document.getElementById('theme-icon-moon');
+
+        function applyTheme(theme) {
+            const isLight = theme === 'light';
+            if (isLight) {
+                document.documentElement.setAttribute('data-theme', 'light');
+            } else {
+                document.documentElement.removeAttribute('data-theme');
+            }
+            if (themeLabel) themeLabel.textContent = isLight ? 'Dark' : 'Light';
+            if (sunIcon) sunIcon.style.display = isLight ? 'none' : 'block';
+            if (moonIcon) moonIcon.style.display = isLight ? 'block' : 'none';
+            try { localStorage.setItem('unifit_theme', theme); } catch {}
+        }
+
+        const savedTheme = (() => {
+            try { return localStorage.getItem('unifit_theme'); } catch { return null; }
+        })();
+        applyTheme(savedTheme === 'light' ? 'light' : 'dark');
+
+        if (themeBtn) {
+            themeBtn.addEventListener('click', () => {
+                const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+                applyTheme(isLight ? 'dark' : 'light');
+            });
+        }
 
         // Back to Top Button
         const backToTopBtn = document.getElementById('back-to-top-btn');
