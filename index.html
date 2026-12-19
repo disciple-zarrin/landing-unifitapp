@@ -37,6 +37,54 @@
       "inLanguage": "fa-IR"
     }
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "آیا تمرینات یونی‌فیت برای زانودرد یا سابقه آسیب مناسب است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله. تمرکز اصلی سیستم یونی‌فیت بر تقویت تدریجی تاندون‌ها، عضلات محافظ مفاصل و تمرین در دامنه حرکتی بدون درد است. اگر آسیب حاد یا جراحی اخیر دارید، می‌توانید از سطح صفر شروع کنید و ویدیوی فرم خود را برای بررسی مربی بفرستید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا برای شروع به باشگاه یا تجهیزات خاصی نیاز دارم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیر. برنامه رایگان سطح صفر (۵ حرکت پایه) کاملاً بدون نیاز به تجهیزات و قابل اجرا در خانه است. در سطوح بالاتر نیز حرکات متناسب با امکانات منزل یا باشگاه طراحی شده‌اند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "نسخه رایگان چه امکاناتی دارد و چه تفاوتی با اشتراک مربی‌دار دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "در نسخه رایگان به برنامه شروع سطح صفر، ویدیوهای آموزشی و تایمر هوشمند دسترسی دارید. در اشتراک کامل و مربی‌دار، به بیش از ۱۵ برنامه تخصصی دسترسی خواهید داشت و می‌توانید ویدیوی اجرای حرکات را برای اصلاح فرم و دریافت بازخورد مستقیم مربی ارسال کنید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چطور روی گوشی آیفون (iOS) یا اندروید استفاده کنم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "برای اندروید هم اپلیکیشن اختصاصی (فایل APK) قابل دانلود است و هم نسخه وب‌اپلیکیشن. برای گوشی‌های آیفون (iOS) و کامپیوتر کافی است وارد نسخه وب‌اپلیکیشن یونی‌فیت شوید و در سافاری گزینه Add to Home Screen را بزنید تا مثل اپلیکیشن نصب شود."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "اصلاح فرم توسط مربی اختصاصی چطور انجام می‌شود؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "داخل بخش گفتگوی اپلیکیشن می‌توانید ویدیوی کوتاه اجرای حرکت خود را برای مربی ارسال کنید تا نکات اصلاحی، زاویه صحیح و میزان فشار مناسب به‌صورت اختصاصی به شما اعلام شود."
+          }
+        }
+      ]
+    }
+    </script>
     <link rel="icon" type="image/png" href="assets/unifit-logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1116,6 +1164,74 @@
                 font-size: 0.9rem;
             }
         }
+
+        /* FAQ Section */
+        .faq-list {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .faq-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+        .faq-item:hover,
+        .faq-item.open {
+            border-color: var(--border-hover);
+        }
+        .faq-question {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 700;
+            text-align: right;
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            cursor: pointer;
+            line-height: 1.6;
+        }
+        .faq-chevron {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.12);
+            color: var(--sky);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: transform 0.25s ease, background-color 0.25s ease;
+        }
+        .faq-item.open .faq-chevron {
+            transform: rotate(180deg);
+            background: rgba(59, 130, 246, 0.22);
+        }
+        .faq-answer {
+            display: none;
+            padding: 0 20px 18px;
+            color: var(--muted);
+            font-size: 0.94rem;
+            line-height: 1.85;
+            border-top: 1px solid var(--border);
+            padding-top: 14px;
+        }
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+        [data-theme="light"] .faq-item {
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+        }
     </style>
 </head>
 <body>
@@ -1152,6 +1268,14 @@
                         <circle cx="12" cy="11" r="2.2"/>
                     </svg>
                     <span>مسیر شروع</span>
+                </a>
+                <a href="#faq">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/>
+                        <circle cx="12" cy="17" r="0.7" fill="currentColor"/>
+                    </svg>
+                    <span>سوالات متداول</span>
                 </a>
             </nav>
             <div class="nav-actions">
@@ -1434,6 +1558,83 @@
                     <div class="step-num">۳</div>
                     <h3>اصلاح فرم توسط مربی</h3>
                     <p>ویدیوی اجرای حرکت خود را داخل چت اپ ارسال کنید و بازخورد تخصصی مربی برای تمرین ایمن و بدون درد بگیرید.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ SECTION -->
+        <section id="faq" class="section reveal">
+            <div class="section-head">
+                <span class="section-eyebrow">پاسخ به ابهامات رایج</span>
+                <h2>سوالات متداول</h2>
+                <p>اگر قبل از شروع یا دانلود سوالی در ذهن دارید، پاسخ آن را اینجا ببینید</p>
+            </div>
+            <div class="faq-list">
+                <div class="faq-item open">
+                    <button type="button" class="faq-question" aria-expanded="true">
+                        <span>آیا تمرینات یونی‌فیت برای زانودرد یا سابقه آسیب مناسب است؟</span>
+                        <span class="faq-chevron" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        بله. تمرکز اصلی سیستم یونی‌فیت بر تقویت تدریجی تاندون‌ها، عضلات محافظ مفاصل و تمرین در دامنه حرکتی بدون درد است. اگر آسیب حاد یا جراحی اخیر دارید، می‌توانید از سطح صفر شروع کنید و ویدیوی اجرای حرکت خود را برای بررسی مربی ارسال کنید.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>آیا برای شروع به باشگاه یا تجهیزات خاصی نیاز دارم؟</span>
+                        <span class="faq-chevron" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        خیر. برنامه رایگان سطح صفر (۵ حرکت پایه) کاملاً بدون نیاز به تجهیزات و قابل اجرا در خانه است. در سطوح بالاتر نیز حرکات متناسب با امکانات منزل یا باشگاه طراحی شده‌اند.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>نسخه رایگان چه امکاناتی دارد و چه تفاوتی با اشتراک مربی‌دار دارد؟</span>
+                        <span class="faq-chevron" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        در نسخه رایگان به برنامه شروع سطح صفر، ویدیوهای آموزشی و تایمر هوشمند دسترسی دارید. با تهیه اشتراک کامل، به بیش از ۱۵ برنامه تخصصی دسترسی پیدا می‌کنید و در پلن مربی‌دار می‌توانید ویدیوی اجرای حرکات خود را برای اصلاح فرم و دریافت بازخورد مستقیم مربی ارسال کنید.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>چطور روی گوشی آیفون (iOS) یا اندروید استفاده کنم؟</span>
+                        <span class="faq-chevron" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        برای اندروید هم اپلیکیشن اختصاصی (فایل APK) قابل دانلود است و هم نسخه وب‌اپلیکیشن. برای گوشی‌های آیفون (iOS) و کامپیوتر کافی است وارد نسخه وب‌اپلیکیشن یونی‌فیت شوید و در سافاری گزینه Add to Home Screen را بزنید تا آیکون اپ روی صفحه گوشی شما قرار بگیرد.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>اصلاح فرم توسط مربی اختصاصی چطور انجام می‌شود؟</span>
+                        <span class="faq-chevron" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        داخل بخش گفتگوی اپلیکیشن می‌توانید ویدیوی کوتاه اجرای حرکت خود را برای مربی ارسال کنید تا نکات اصلاحی، زاویه صحیح و میزان فشار مناسب به‌صورت اختصاصی به شما اعلام شود.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>اگر در حین تمرین یا خرید اشتراک سوالی داشتم چطور پشتیبانی بگیرم؟</span>
+                        <span class="faq-chevron" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        در هر لحظه می‌توانید از بخش گفتگو داخل اپلیکیشن تیکت یا پیام ارسال کنید و یا مستقیم از طریق شماره تماس پایین صفحه با تیم پشتیبانی یونی‌فیت در ارتباط باشید.
+                    </div>
                 </div>
             </div>
         </section>
@@ -1767,6 +1968,17 @@
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             });
         }
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const item = btn.closest('.faq-item');
+                if (!item) return;
+                const willOpen = !item.classList.contains('open');
+                item.classList.toggle('open', willOpen);
+                btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+            });
+        });
     </script>
 </body>
 </html>
