@@ -1174,7 +1174,7 @@
         /* Testimonials Section */
         .testimonials-row {
             display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 16px;
         }
         .testimonial-card {
@@ -1192,13 +1192,22 @@
         }
         .testimonial-media {
             position: relative;
-            aspect-ratio: 1 / 1;
+            aspect-ratio: 4 / 5;
             background: #000;
+        }
+        .testimonial-card--wide {
+            grid-column: 1 / -1;
+            width: 100%;
+            max-width: 580px;
+            margin: 6px auto 0;
+        }
+        .testimonial-card--wide .testimonial-media {
+            aspect-ratio: 16 / 9;
         }
         .testimonial-media video {
             width: 100%;
             height: 100%;
-            object-fit: contain;
+            object-fit: cover;
             display: block;
             background: #000;
         }
@@ -1247,18 +1256,33 @@
         [data-theme="light"] .testimonial-card {
             box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
         }
-        @media (max-width: 1024px) {
+        @media (max-width: 768px) {
             .testimonials-row {
-                display: flex;
-                overflow-x: auto;
-                scroll-snap-type: x mandatory;
-                padding-bottom: 8px;
-                -webkit-overflow-scrolling: touch;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 10px;
             }
-            .testimonial-card {
-                flex: 0 0 74%;
-                max-width: 290px;
-                scroll-snap-align: center;
+            .testimonial-caption {
+                padding: 10px 8px;
+                font-size: 0.72rem;
+                gap: 4px;
+                flex-direction: column;
+            }
+            .testimonial-caption small {
+                font-size: 0.68rem;
+                margin-top: 0;
+            }
+            .testimonial-play span {
+                width: 42px;
+                height: 42px;
+            }
+            .testimonial-card--wide {
+                margin-top: 4px;
+            }
+            .testimonial-card--wide .testimonial-caption {
+                flex-direction: row;
+                align-items: center;
+                padding: 12px 14px;
+                font-size: 0.86rem;
             }
         }
 
@@ -1676,13 +1700,6 @@
                 </div>
                 <div class="testimonial-card">
                     <div class="testimonial-media">
-                        <video src="assets/testimonials/2.mp4" poster="assets/testimonials/2.jpg" preload="none" playsinline controls></video>
-                        <button type="button" class="testimonial-play" aria-label="پخش ویدیوی امیرحسین ندافان"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><polygon points="7 4 20 12 7 20 7 4"/></svg></span></button>
-                    </div>
-                    <div class="testimonial-caption"><span>امیرحسین ندافان - کراس‌فیت</span><small>۱:۰۰</small></div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-media">
                         <video src="assets/testimonials/3.mp4" poster="assets/testimonials/3.jpg" preload="none" playsinline controls></video>
                         <button type="button" class="testimonial-play" aria-label="پخش ویدیوی کوروش محمدخانی"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><polygon points="7 4 20 12 7 20 7 4"/></svg></span></button>
                     </div>
@@ -1694,6 +1711,13 @@
                         <button type="button" class="testimonial-play" aria-label="پخش ویدیوی هومن و امیر"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><polygon points="7 4 20 12 7 20 7 4"/></svg></span></button>
                     </div>
                     <div class="testimonial-caption"><span>هومن و امیر - تناسب اندام و کاهش وزن</span><small>۰:۴۸</small></div>
+                </div>
+                <div class="testimonial-card testimonial-card--wide">
+                    <div class="testimonial-media">
+                        <video src="assets/testimonials/2.mp4" poster="assets/testimonials/2.jpg" preload="none" playsinline controls></video>
+                        <button type="button" class="testimonial-play" aria-label="پخش ویدیوی امیرحسین ندافان"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><polygon points="7 4 20 12 7 20 7 4"/></svg></span></button>
+                    </div>
+                    <div class="testimonial-caption"><span>امیرحسین ندافان - کراس‌فیت</span><small>۱:۰۰</small></div>
                 </div>
             </div>
         </section>
