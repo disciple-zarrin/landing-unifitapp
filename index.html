@@ -930,21 +930,15 @@
         }
 
         @media (max-width: 920px) {
-            body { padding-top: 108px; }
-            section[id] { scroll-margin-top: 120px; }
-            .container { padding: 0 16px; }
-            .navbar { flex-wrap: wrap; gap: 10px; padding: 10px 0; }
-            .nav-links {
-                order: 3;
-                width: 100%;
-                justify-content: center;
-                flex-wrap: wrap;
-                gap: 6px;
-                padding-top: 8px;
-                border-top: 1px solid rgba(255, 255, 255, 0.06);
-            }
-            .nav-links a { padding: 5px 10px; font-size: 0.78rem; white-space: nowrap; gap: 5px; }
-            .nav-links a svg { width: 15px; height: 15px; }
+            body { padding-top: 66px; }
+            section[id] { scroll-margin-top: 78px; }
+            .container { padding: 0 14px; }
+            .navbar { flex-wrap: nowrap; gap: 8px; padding: 10px 0; }
+            .brand { gap: 8px; min-width: 0; }
+            .brand-sub { display: none; }
+            .nav-links { display: none; }
+            .mobile-menu-btn { display: inline-flex; }
+            .nav-actions { gap: 6px; flex-shrink: 0; }
             .hero, .split-panel, .plans-grid, .slide-item, .steps-grid, .video-shell { grid-template-columns: 1fr; }
             .video-shell { padding: 18px; gap: 22px; }
             .video-frame { max-width: 320px; }
@@ -1001,11 +995,11 @@
             }
         }
         @media (max-width: 520px) {
-            .theme-toggle-btn { padding: 7px 9px; font-size: 0.76rem; }
-            .brand img { width: 38px; height: 38px; }
-            .brand-title { font-size: 1.05rem; }
+            .theme-toggle-btn { padding: 6px 9px; font-size: 0.72rem; gap: 4px; }
+            .brand img { width: 32px; height: 32px; border-radius: 9px; }
+            .brand-title { font-size: 0.88rem; white-space: nowrap; }
             .brand-sub { display: none; }
-            .nav-cta { padding: 8px 14px; font-size: 0.8rem; }
+            .nav-cta { padding: 7px 10px; font-size: 0.74rem; white-space: nowrap; }
             .hero-stats { gap: 8px; }
             .stat-box { padding: 10px 8px; }
             .stat-box strong { font-size: 1.05rem; }
@@ -1353,19 +1347,172 @@
         [data-theme="light"] .faq-item {
             box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
         }
+
+        /* Mobile Hamburger & Slide-out Sidebar Drawer */
+        .mobile-menu-btn {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .mobile-menu-btn:hover {
+            border-color: var(--border-hover);
+            background: rgba(59, 130, 246, 0.14);
+        }
+        [data-theme="light"] .mobile-menu-btn {
+            background: #f8fafc;
+            border-color: #e2e8f0;
+            color: #111827;
+        }
+        .mobile-drawer-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 1100;
+            background: rgba(2, 6, 23, 0.55);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+        }
+        .mobile-drawer-backdrop.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            z-index: 1101;
+            width: 270px;
+            max-width: 82vw;
+            height: 100dvh;
+            background: var(--bg-elevated);
+            border-left: 1px solid var(--border);
+            box-shadow: -12px 0 36px rgba(0, 0, 0, 0.45);
+            padding: 18px 16px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transform: translateX(100%);
+            visibility: hidden;
+            transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.28s ease;
+        }
+        .mobile-drawer.open {
+            transform: translateX(0);
+            visibility: visible;
+        }
+        [data-theme="light"] .mobile-drawer {
+            background: #ffffff;
+            border-left-color: #e2e8f0;
+            box-shadow: -12px 0 36px rgba(15, 23, 42, 0.14);
+        }
+        .mobile-drawer-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding-bottom: 14px;
+            border-bottom: 1px solid var(--border);
+        }
+        .mobile-drawer-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 800;
+            font-size: 1rem;
+            color: var(--text);
+        }
+        .mobile-drawer-title img {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+        }
+        .mobile-drawer-close {
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            border: 1px solid var(--border);
+            background: transparent;
+            color: var(--muted);
+            font-size: 1.3rem;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .mobile-drawer-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            flex: 1;
+        }
+        .mobile-drawer-nav a {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 14px;
+            border-radius: 12px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 0.94rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+        }
+        .mobile-drawer-nav a:hover,
+        .mobile-drawer-nav a:active {
+            background: rgba(59, 130, 246, 0.12);
+            border-color: rgba(59, 130, 246, 0.3);
+            color: var(--sky);
+        }
+        .mobile-drawer-nav a svg {
+            width: 18px;
+            height: 18px;
+            color: var(--sky);
+            flex-shrink: 0;
+        }
+        .mobile-drawer-cta {
+            display: block;
+            text-align: center;
+            padding: 12px 16px;
+            border-radius: 12px;
+            background: var(--blue);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.92rem;
+            text-decoration: none;
+        }
     </style>
 </head>
 <body>
 
     <div class="navbar-wrap">
         <div class="container navbar">
-            <a href="#" class="brand">
-                <img src="assets/unifit-logo.png" alt="Unifit Logo" />
-                <div>
-                    <span class="brand-title">یونی‌فیت | UNIFIT</span>
-                    <span class="brand-sub">سامانه هوشمند تمرینات ورزشی و سلامت مفاصل</span>
-                </div>
-            </a>
+            <div style="display: flex; align-items: center; gap: 8px; min-width: 0;">
+                <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="باز کردن منو" aria-expanded="false">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                        <line x1="4" y1="6" x2="20" y2="6"/>
+                        <line x1="4" y1="12" x2="20" y2="12"/>
+                        <line x1="4" y1="18" x2="20" y2="18"/>
+                    </svg>
+                </button>
+                <a href="#" class="brand">
+                    <img src="assets/unifit-logo.png" alt="Unifit Logo" />
+                    <div>
+                        <span class="brand-title">یونی‌فیت | UNIFIT</span>
+                        <span class="brand-sub">سامانه هوشمند تمرینات ورزشی و سلامت مفاصل</span>
+                    </div>
+                </a>
+            </div>
             <nav class="nav-links">
                 <a href="#intro-video">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1414,6 +1561,41 @@
             </div>
         </div>
     </div>
+
+    <!-- Mobile Slide-out Sidebar Drawer -->
+    <div id="mobile-drawer-backdrop" class="mobile-drawer-backdrop" aria-hidden="true"></div>
+    <aside id="mobile-drawer" class="mobile-drawer" aria-hidden="true" aria-label="منوی ناوبری">
+        <div class="mobile-drawer-head">
+            <div class="mobile-drawer-title">
+                <img src="assets/unifit-logo.png" alt="Unifit Logo" />
+                <span>یونی‌فیت | UNIFIT</span>
+            </div>
+            <button id="mobile-drawer-close" class="mobile-drawer-close" type="button" aria-label="بستن منو">×</button>
+        </div>
+        <nav class="mobile-drawer-nav">
+            <a href="#intro-video">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><polygon points="10 8.5 16 12 10 15.5 10 8.5" fill="currentColor" stroke="none"/></svg>
+                <span>فیلم معرفی</span>
+            </a>
+            <a href="#showcase">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                <span>معرفی و برنامه‌ها</span>
+            </a>
+            <a href="#how-it-works">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                <span>مسیر شروع</span>
+            </a>
+            <a href="#testimonials">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <span>تجربه شاگردان</span>
+            </a>
+            <a href="#faq">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r="0.7" fill="currentColor"/></svg>
+                <span>سوالات متداول</span>
+            </a>
+        </nav>
+        <a href="https://app.unifitapp.ir/" class="mobile-drawer-cta">ورود به وب‌اپلیکیشن</a>
+    </aside>
 
     <main class="container">
         <!-- HERO -->
@@ -2141,6 +2323,36 @@
                 if (card) card.classList.add('playing');
                 testimonialVideos.forEach((other) => { if (other !== video && !other.paused) other.pause(); });
             });
+        });
+
+        // Mobile Sidebar Drawer
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        const mobileDrawerBackdrop = document.getElementById('mobile-drawer-backdrop');
+        const mobileDrawerClose = document.getElementById('mobile-drawer-close');
+
+        function setDrawerOpen(open) {
+            if (!mobileDrawer || !mobileDrawerBackdrop || !mobileMenuBtn) return;
+            mobileDrawer.classList.toggle('open', open);
+            mobileDrawerBackdrop.classList.toggle('open', open);
+            mobileDrawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+            mobileDrawerBackdrop.setAttribute('aria-hidden', open ? 'false' : 'true');
+            mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        }
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                const isOpen = mobileDrawer && mobileDrawer.classList.contains('open');
+                setDrawerOpen(!isOpen);
+            });
+        }
+        if (mobileDrawerClose) mobileDrawerClose.addEventListener('click', () => setDrawerOpen(false));
+        if (mobileDrawerBackdrop) mobileDrawerBackdrop.addEventListener('click', () => setDrawerOpen(false));
+        document.querySelectorAll('.mobile-drawer-nav a').forEach((link) => {
+            link.addEventListener('click', () => setDrawerOpen(false));
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') setDrawerOpen(false);
         });
 
         // FAQ Accordion
