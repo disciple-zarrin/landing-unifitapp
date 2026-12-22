@@ -81,6 +81,38 @@
             "@type": "Answer",
             "text": "داخل بخش گفتگوی اپلیکیشن می‌توانید ویدیوی کوتاه اجرای حرکت خود را برای مربی ارسال کنید تا نکات اصلاحی، زاویه صحیح و میزان فشار مناسب به‌صورت اختصاصی به شما اعلام شود."
           }
+        },
+        {
+          "@type": "Question",
+          "name": "چه مدت طول می‌کشد تا نتایج تمرینات را احساس کنم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بسیاری از کاربران در ۲ تا ۴ هفته اول کاهش خشکی مفاصل، سبک‌تر شدن حرکت زانو و افزایش کنترل عضلانی را احساس می‌کنند. تداوم تمرین در بازه ۸ تا ۱۲ هفته به تقویت چشمگیر تاندون‌ها و کاهش دردهای مزمن کمک می‌کند."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا برنامه‌های یونی‌فیت برای آقایان، بانوان و سنین مختلف مناسب است؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "بله. تمرینات یونی‌فیت برای آقایان، بانوان و افراد با سطح آمادگی متفاوت طراحی شده است. هر حرکت دارای گزینه‌های ساده‌تر (رگرسیون) است تا بدون فشار اضافه و متناسب با توان بدنی خود پیش بروید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "آیا برای انجام تمرینات محدودیت زمانی یا ساعت مشخصی وجود دارد؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "خیر. تمام برنامه‌ها و ویدیوهای آموزشی به‌صورت ۲۴ ساعته در دسترس شما هستند و می‌توانید هر زمان از روز که فرصت دارید تمرین کنید و وزنه‌ها و رکوردهایتان را ثبت نمایید."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "چطور می‌توانم از پلن‌های چندماهه یا اشتراک مربی‌دار استفاده کنم؟",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "پس از ورود به وب‌اپلیکیشن و رفتن به بخش «خرید اشتراک»، می‌توانید پلن استاندارد یا مربی‌دار را در بازه‌های ۱ ماهه، ۳ ماهه، ۶ ماهه یا ۱ ساله انتخاب کنید که بلافاصله پس از پرداخت فعال می‌شود."
+          }
         }
       ]
     }
@@ -1350,6 +1382,116 @@
             box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
         }
 
+        /* Hero Testimonial Video Card */
+        .hero-testimonial-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 18px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+        }
+        [data-theme="light"] .hero-testimonial-box {
+            background: #ffffff;
+            border-color: #e2e8f0;
+            box-shadow: 0 18px 42px rgba(15, 23, 42, 0.08);
+        }
+        .hero-testimonial-head {
+            text-align: center;
+            margin-bottom: 14px;
+        }
+        .hero-testimonial-head .section-eyebrow {
+            margin-bottom: 6px;
+        }
+        .hero-testimonial-head h2 {
+            font-size: 1.35rem;
+            font-weight: 900;
+            margin-bottom: 6px;
+            color: var(--text);
+        }
+        .hero-testimonial-head p {
+            font-size: 0.88rem;
+            color: var(--muted);
+            line-height: 1.65;
+        }
+        .hero-testimonial-media {
+            position: relative;
+            aspect-ratio: 1 / 1;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #000;
+            border: 1px solid rgba(56, 189, 248, 0.22);
+        }
+        .hero-testimonial-media video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: #000;
+        }
+        .hero-testimonial-media.playing .testimonial-play {
+            display: none;
+        }
+
+        /* About Coach / Founder Section */
+        .coach-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 28px;
+            align-items: center;
+        }
+        [data-theme="light"] .coach-card {
+            background: #ffffff;
+            border-color: #e2e8f0;
+            box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+        }
+        .coach-photo-wrap {
+            border-radius: 18px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            background: #111827;
+            aspect-ratio: 9 / 14;
+            max-width: 300px;
+            width: 100%;
+            margin: 0 auto;
+        }
+        .coach-photo-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+        .coach-bio {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+        .coach-bio h2 {
+            font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+            font-weight: 900;
+            color: var(--text);
+        }
+        .coach-bio p {
+            color: var(--muted);
+            font-size: 0.98rem;
+            line-height: 1.95;
+        }
+        @media (max-width: 860px) {
+            .coach-card {
+                grid-template-columns: 1fr;
+                padding: 20px;
+                gap: 20px;
+                text-align: center;
+            }
+            .coach-photo-wrap {
+                max-width: 240px;
+            }
+        }
+
         /* Mobile Hamburger & Slide-out Sidebar Drawer */
         .mobile-menu-btn {
             display: none;
@@ -1610,13 +1752,17 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
                 <span>مسیر شروع</span>
             </a>
-            <a href="#testimonials">
+            <a href="#hero-testimonials">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
                 <span>تجربه شاگردان</span>
             </a>
             <a href="#faq">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 0c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r="0.7" fill="currentColor"/></svg>
                 <span>سوالات متداول</span>
+            </a>
+            <a href="#about-coach">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+                <span>معرفی مربی</span>
             </a>
         </nav>
         <div class="mobile-drawer-actions">
@@ -1638,42 +1784,17 @@
                 <p class="hero-desc">
                     یونی‌فیت یک اکوسیستم کامل تمرین ورزشی است: از برنامه‌های سطح صفر ضد درد زانو و کمر تا برنامه‌های حرفه‌ای رشته‌های ورزشی، همراه با ویدیوی آموزشی، تایمر هوشمند و مربی اختصاصی.
                 </p>
-                <div class="hero-actions hero-actions-main">
-                    <a href="https://app.unifitapp.ir/" class="btn-primary btn-hero-full">
-                        <span>شروع تمرین آنلاین</span>
-                        <span class="btn-hero-badge">رایگان برای سطح صفر</span>
-                    </a>
-                    <a href="assets/Unifit-latest.apk" download="Unifit-latest.apk" class="btn-download btn-hero-full">
-                        <span style="display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;">
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M12 3v12"/>
-                                <path d="M7 10l5 5 5-5"/>
-                                <path d="M5 21h14"/>
-                            </svg>
-                            <span>دانلود اپلیکیشن اندروید</span>
-                        </span>
-                        <span class="btn-hero-badge" style="white-space: nowrap;">APK • ۹.۴ مگابایت</span>
-                    </a>
-                </div>
-                <div class="hero-stats">
-                    <div class="stat-box">
-                        <span class="stat-val" dir="ltr">۱۵+</span>
-                        <span class="stat-lbl">برنامه تخصصی ورزشی</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-val">۱ به ۱</span>
-                        <span class="stat-lbl">نظارت و اصلاح فرم مربی</span>
-                    </div>
-                    <div class="stat-box">
-                        <span class="stat-val">۵ حرکت</span>
-                        <span class="stat-lbl">شروع کاملاً رایگان</span>
-                    </div>
-                </div>
             </div>
 
-            <div class="hero-visual reveal visible">
-                <div class="hero-frame">
-                    <img src="assets/hero.png" alt="آرمین فکری - مربی رسمی یونی‌فیت" />
+            <div id="hero-testimonials" class="hero-testimonial-box reveal visible">
+                <div class="hero-testimonial-head">
+                    <span class="section-eyebrow">تجربه واقعی شاگردان</span>
+                    <h2>از زبان شاگردان یونی‌فیت بشنوید</h2>
+                    <p>تجربه ورزشکاران رشته‌های مختلف از تمرین با سیستم یونی‌فیت</p>
+                </div>
+                <div class="hero-testimonial-media">
+                    <video id="hero-testimonial-video" src="assets/testimonials/edit2.mp4" poster="assets/testimonials/edit2-poster.jpg" preload="none" playsinline controls></video>
+                    <button type="button" id="hero-testimonial-play" class="testimonial-play" aria-label="پخش ویدیوی تجربه واقعی شاگردان"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><polygon points="7 4 20 12 7 20 7 4"/></svg></span></button>
                 </div>
             </div>
         </section>
@@ -1868,45 +1989,6 @@
             </div>
         </section>
 
-        <!-- TESTIMONIALS SECTION -->
-        <section id="testimonials" class="section reveal">
-            <div class="section-head">
-                <span class="section-eyebrow">تجربه واقعی شاگردان</span>
-                <h2>از زبان شاگردان یونی‌فیت بشنوید</h2>
-                <p>تجربه ورزشکاران رشته‌های مختلف از تمرین با سیستم یونی‌فیت</p>
-            </div>
-            <div class="testimonials-row">
-                <div class="testimonial-card">
-                    <div class="testimonial-media">
-                        <video src="assets/testimonials/1.mp4" poster="assets/testimonials/1.jpg" preload="none" playsinline controls></video>
-                        <button type="button" class="testimonial-play" aria-label="پخش ویدیوی علی عرفانیان و احمد"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><polygon points="7 4 20 12 7 20 7 4"/></svg></span></button>
-                    </div>
-                    <div class="testimonial-caption"><span>علی عرفانیان - بوکس و احمد - دوچرخه‌سواری</span><small>۰:۴۱</small></div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-media">
-                        <video src="assets/testimonials/3.mp4" poster="assets/testimonials/3.jpg" preload="none" playsinline controls></video>
-                        <button type="button" class="testimonial-play" aria-label="پخش ویدیوی کوروش محمدخانی"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><polygon points="7 4 20 12 7 20 7 4"/></svg></span></button>
-                    </div>
-                    <div class="testimonial-caption"><span>کوروش محمدخانی - اتومبیل‌رانی</span><small>۰:۴۰</small></div>
-                </div>
-                <div class="testimonial-card">
-                    <div class="testimonial-media">
-                        <video src="assets/testimonials/4.mp4" poster="assets/testimonials/4.jpg" preload="none" playsinline controls></video>
-                        <button type="button" class="testimonial-play" aria-label="پخش ویدیوی هومن و امیر"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><polygon points="7 4 20 12 7 20 7 4"/></svg></span></button>
-                    </div>
-                    <div class="testimonial-caption"><span>هومن و امیر - تناسب اندام و کاهش وزن</span><small>۰:۴۸</small></div>
-                </div>
-                <div class="testimonial-card testimonial-card--wide">
-                    <div class="testimonial-media">
-                        <video src="assets/testimonials/2.mp4" poster="assets/testimonials/2.jpg" preload="none" playsinline controls></video>
-                        <button type="button" class="testimonial-play" aria-label="پخش ویدیوی امیرحسین ندافان"><span><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff"><polygon points="7 4 20 12 7 20 7 4"/></svg></span></button>
-                    </div>
-                    <div class="testimonial-caption"><span>امیرحسین ندافان - کراس‌فیت</span><small>۱:۰۰</small></div>
-                </div>
-            </div>
-        </section>
-
         <!-- FAQ SECTION -->
         <section id="faq" class="section reveal">
             <div class="section-head">
@@ -1980,6 +2062,69 @@
                     <div class="faq-answer">
                         در هر لحظه می‌توانید از بخش گفتگو داخل اپلیکیشن تیکت یا پیام ارسال کنید و یا مستقیم از طریق شماره تماس پایین صفحه با تیم پشتیبانی یونی‌فیت در ارتباط باشید.
                     </div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>چه مدت طول می‌کشد تا نتایج تمرینات را احساس کنم؟</span>
+                        <span class="faq-chevron" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        بسیاری از کاربران در ۲ تا ۴ هفته اول کاهش خشکی مفاصل، سبک‌تر شدن حرکت زانو و افزایش کنترل عضلانی را احساس می‌کنند. تداوم تمرین در بازه ۸ تا ۱۲ هفته به تقویت چشمگیر تاندون‌ها و کاهش دردهای مزمن کمک می‌کند.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>آیا برنامه‌های یونی‌فیت برای آقایان، بانوان و سنین مختلف مناسب است؟</span>
+                        <span class="faq-chevron" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        بله. تمرینات یونی‌فیت برای آقایان، بانوان و افراد با سطح آمادگی متفاوت طراحی شده است. هر حرکت دارای گزینه‌های ساده‌تر (رگرسیون) است تا بدون فشار اضافه و متناسب با توان بدنی خود پیش بروید.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>آیا برای انجام تمرینات محدودیت زمانی یا ساعت مشخصی وجود دارد؟</span>
+                        <span class="faq-chevron" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        خیر. تمام برنامه‌ها و ویدیوهای آموزشی به‌صورت ۲۴ ساعته در دسترس شما هستند و می‌توانید هر زمان از روز که فرصت دارید تمرین کنید و وزنه‌ها و رکوردهایتان را ثبت نمایید.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <button type="button" class="faq-question" aria-expanded="false">
+                        <span>چطور می‌توانم از پلن‌های چندماهه یا اشتراک مربی‌دار استفاده کنم؟</span>
+                        <span class="faq-chevron" aria-hidden="true">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                    </button>
+                    <div class="faq-answer">
+                        پس از ورود به وب‌اپلیکیشن و رفتن به بخش «خرید اشتراک»، می‌توانید پلن استاندارد یا مربی‌دار را در بازه‌های ۱ ماهه، ۳ ماهه، ۶ ماهه یا ۱ ساله انتخاب کنید که بلافاصله پس از پرداخت فعال می‌شود.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT COACH / FOUNDER SECTION -->
+        <section id="about-coach" class="section reveal">
+            <div class="coach-card">
+                <div class="coach-photo-wrap">
+                    <img src="assets/armin-fekri.jpg" alt="آرمین فکری - مربی رسمی سیستم ATG و بنیان‌گذار یونی‌فیت" />
+                </div>
+                <div class="coach-bio">
+                    <span class="section-eyebrow" style="align-self: flex-start;">بنیان‌گذار و مربی اختصاصی یونی‌فیت</span>
+                    <h2>درباره آرمین فکری</h2>
+                    <p>
+                        سلام، من «آرمین فکری» هستم؛ مربی و متخصص اصلاح حرکتی. به‌عنوان اولین مربی رسمی سیستم ATG در ایران، در پلتفرم «یونی‌فیت» رویکردی متفاوت را دنبال می‌کنم.
+                    </p>
+                    <p>
+                        ما با ترکیب متد علمی و اثبات‌شدهٔ ATG با آموخته‌ها و تجربیات شخصی خودم، برنامه‌هایی را طراحی کرده‌ایم که به دردهای مزمن زانو و کمر پایان می‌دهد. هدف من بازگرداندن قدرت، انعطاف و حرکت بدون ترس به زندگی روزمره شماست.
+                    </p>
                 </div>
             </div>
         </section>
@@ -2314,19 +2459,16 @@
             });
         }
 
-        // Testimonials: play on overlay click, only one video plays at a time
-        const testimonialVideos = Array.from(document.querySelectorAll('.testimonial-card video'));
-        testimonialVideos.forEach((video) => {
-            const card = video.closest('.testimonial-card');
-            const playBtn = card ? card.querySelector('.testimonial-play') : null;
-            if (playBtn) {
-                playBtn.addEventListener('click', () => { video.play().catch(() => {}); });
-            }
-            video.addEventListener('play', () => {
-                if (card) card.classList.add('playing');
-                testimonialVideos.forEach((other) => { if (other !== video && !other.paused) other.pause(); });
+        // Hero Testimonial Video Play Overlay
+        const heroTestVideo = document.getElementById('hero-testimonial-video');
+        const heroTestPlay = document.getElementById('hero-testimonial-play');
+        const heroTestMedia = heroTestVideo ? heroTestVideo.closest('.hero-testimonial-media') : null;
+        if (heroTestVideo && heroTestPlay) {
+            heroTestPlay.addEventListener('click', () => { heroTestVideo.play().catch(() => {}); });
+            heroTestVideo.addEventListener('play', () => {
+                if (heroTestMedia) heroTestMedia.classList.add('playing');
             });
-        });
+        }
 
         // Mobile Sidebar Drawer
         const mobileMenuBtn = document.getElementById('mobile-menu-btn');
