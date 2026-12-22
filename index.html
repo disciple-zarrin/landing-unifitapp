@@ -661,40 +661,51 @@
         }
         .slide-media {
             position: relative;
-            border-radius: 20px;
+            border-radius: 22px;
             overflow: hidden;
-            width: fit-content;
-            max-width: 360px;
-            height: 430px;
+            width: 100%;
+            max-width: 310px;
+            height: 420px;
+            padding: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
             margin: 0 auto;
-            background: #0b0f19;
+            background: linear-gradient(145deg, #131c2e 0%, #0b1120 100%);
+            border: 1px solid rgba(56, 189, 248, 0.24);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
         }
         .slide-media img {
             width: auto;
+            height: auto;
             max-width: 100%;
-            height: 100%;
+            max-height: 100%;
+            border-radius: 14px;
             object-fit: contain;
             display: block;
             transition: transform 0.7s ease;
         }
-        .slider-stage:hover .slide-media img { transform: scale(1.04); }
+        .slider-stage:hover .slide-media img { transform: scale(1.03); }
         [data-theme="light"] .slide-media {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            box-shadow: 0 12px 28px rgba(15, 23, 42, 0.1);
+            background: linear-gradient(145deg, #ffffff 0%, #f1f5f9 100%);
+            border: 1px solid #cbd5e1;
+            box-shadow: 0 14px 32px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
         }
         .prog-tag {
-            position: absolute;
-            top: 14px;
-            right: 14px;
-            background: rgba(6, 9, 19, 0.82);
-            backdrop-filter: blur(8px);
+            display: inline-block;
+            margin-bottom: 10px;
+            background: rgba(56, 189, 248, 0.12);
             border: 1px solid rgba(56, 189, 248, 0.35);
             color: #38bdf8;
             padding: 5px 14px;
             border-radius: 999px;
             font-size: 0.8rem;
             font-weight: 800;
+        }
+        [data-theme="light"] .prog-tag {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: #1d4ed8;
         }
         .slide-info { padding: 10px 6px; }
         .slide-info h3 { font-size: 1.55rem; font-weight: 900; margin-bottom: 12px; }
@@ -976,7 +987,7 @@
             .video-frame { max-width: 320px; }
             .video-aside { text-align: center; }
             .video-highlights li { justify-content: center; }
-            .slide-media { max-width: 100%; height: 360px; }
+            .slide-media { max-width: 280px; height: 370px; padding: 10px; }
             .hero { text-align: center; padding-top: 24px; }
             .hero-desc, .hero-stats, .hero-actions-main { margin-left: auto; margin-right: auto; }
             .hero-actions { justify-content: center; }
@@ -1792,9 +1803,9 @@
                     <h2>از زبان شاگردان یونی‌فیت بشنوید</h2>
                     <p>تجربه ورزشکاران رشته‌های مختلف از تمرین با سیستم یونی‌فیت</p>
                 </div>
-                <div class="hero-testimonial-media">
-                    <video id="hero-testimonial-video" src="assets/testimonials/edit2.mp4" poster="assets/testimonials/edit2-poster.jpg" preload="none" playsinline controls></video>
-                    <button type="button" id="hero-testimonial-play" class="testimonial-play" aria-label="پخش ویدیوی تجربه واقعی شاگردان"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><polygon points="7 4 20 12 7 20 7 4"/></svg></span></button>
+                <div class="hero-testimonial-media" style="cursor: pointer;">
+                    <video id="hero-testimonial-video" src="assets/testimonials/edit2.mp4" poster="assets/testimonials/edit2-poster.jpg" preload="metadata" playsinline></video>
+                    <button type="button" id="hero-testimonial-play" class="testimonial-play" aria-label="پخش تمام‌صفحه ویدیوی تجربه واقعی شاگردان"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><polygon points="7 4 20 12 7 20 7 4"/></svg></span></button>
                 </div>
             </div>
         </section>
@@ -1872,9 +1883,9 @@
                         <article class="slide-item">
                             <div class="slide-media">
                                 <img src="assets/programs/unifit-zero.jpg?v=1" alt="UNIFIT ZERO" />
-                                <span class="prog-tag">سطح صفر • کاملاً رایگان</span>
                             </div>
                             <div class="slide-info">
+                                <span class="prog-tag">سطح صفر • کاملاً رایگان</span>
                                 <h3>UNIFIT ZERO — شروع بدون درد</h3>
                                 <p>طراحی‌شده برای افرادی که می‌خواهند بدون وزنه و تجهیزات، تاندون‌ها و عضلات محافظ زانو و مچ پا را تقویت کنند و دردهای روزمره را از بین ببرند.</p>
                                 <ul class="slide-bullets">
@@ -1887,9 +1898,9 @@
                         <article class="slide-item">
                             <div class="slide-media">
                                 <img src="assets/programs/unifit-basic.jpg?v=1" alt="UNIFIT BASICS" />
-                                <span class="prog-tag">استاندارد</span>
                             </div>
                             <div class="slide-info">
+                                <span class="prog-tag">استاندارد</span>
                                 <h3>UNIFIT BASICS — ساخت پایه حرکتی</h3>
                                 <p>برنامه‌های استاندارد و علمی برای افزایش کنترل بدن، بهبود تعادل لگن و رسیدن به دامنه حرکتی کامل مفاصل در تمام زوایا.</p>
                                 <ul class="slide-bullets">
@@ -1902,9 +1913,9 @@
                         <article class="slide-item">
                             <div class="slide-media">
                                 <img src="assets/programs/unifit-pro.jpg?v=1" alt="UNIFIT PRO" />
-                                <span class="prog-tag">حرفه‌ای</span>
                             </div>
                             <div class="slide-info">
+                                <span class="prog-tag">حرفه‌ای</span>
                                 <h3>UNIFIT PRO — قدرت و آمادگی پیشرفته</h3>
                                 <p>حرکت‌های پیشرفته با وزنه برای حداکثر قدرت پایین‌تنه، تقویت عمیق کمر و آمادگی کامل در سطح ورزشکاران حرفه‌ای.</p>
                                 <ul class="slide-bullets">
@@ -1917,9 +1928,9 @@
                         <article class="slide-item">
                             <div class="slide-media">
                                 <img src="assets/programs/unifit-sport.jpg?v=1" alt="UNIFIT PLYO & SPORTS" />
-                                <span class="prog-tag">رشته‌های ورزشی</span>
                             </div>
                             <div class="slide-info">
+                                <span class="prog-tag">رشته‌های ورزشی</span>
                                 <h3>UNIFIT SPORTS — فوتبال، رزمی، بسکتبال و والیبال</h3>
                                 <p>برنامه‌های تخصصی رشته‌های ورزشی برای افزایش ارتفاع پرش، سرعت انفجاری، چابکی و پیشگیری از آسیب رباط صلیبی.</p>
                                 <ul class="slide-bullets">
@@ -1932,9 +1943,9 @@
                         <article class="slide-item">
                             <div class="slide-media">
                                 <img src="assets/programs/unifit-corrective.jpg?v=1" alt="CORRECTIVE EXERCISE" />
-                                <span class="prog-tag">حرکات اصلاحی</span>
                             </div>
                             <div class="slide-info">
+                                <span class="prog-tag">حرکات اصلاحی</span>
                                 <h3>CORRECTIVE & MOBILITY — حرکات اصلاحی</h3>
                                 <p>جلسات هدفمند برای بهبود حرکت، ریکاوری پس از آسیب‌دیدگی و محافظت اصولی از ستون فقرات و زانوها.</p>
                                 <ul class="slide-bullets">
@@ -2180,7 +2191,7 @@
     <div id="video-lightbox" class="video-lightbox" aria-hidden="true">
         <div class="video-lightbox-box">
             <button id="video-lightbox-close" class="video-lightbox-close" type="button" aria-label="بستن ویدیو">×</button>
-            <video id="video-lightbox-player" playsinline webkit-playsinline preload="auto" poster="assets/intro-film-poster.jpg">
+            <video id="video-lightbox-player" playsinline webkit-playsinline preload="auto" controls poster="assets/intro-film-poster.jpg">
                 <source src="assets/intro-film.mp4?v=1" type="video/mp4" />
             </video>
         </div>
@@ -2356,11 +2367,19 @@
         const lightboxPlayer = document.getElementById('video-lightbox-player');
         const lightboxClose = document.getElementById('video-lightbox-close');
 
-        function openVideoLightbox() {
+        function openVideoLightbox(src, poster, aspectRatio = '9 / 16') {
             if (!lightbox || !lightboxPlayer) return;
             if (introPlayer && !introPlayer.paused) {
                 introPlayer.pause();
             }
+            if (src && lightboxPlayer.getAttribute('src') !== src) {
+                lightboxPlayer.setAttribute('src', src);
+                lightboxPlayer.load();
+            }
+            if (poster) {
+                lightboxPlayer.setAttribute('poster', poster);
+            }
+            lightboxPlayer.style.aspectRatio = aspectRatio;
             lightbox.classList.add('open');
             lightbox.setAttribute('aria-hidden', 'false');
             document.body.style.overflow = 'hidden';
@@ -2376,7 +2395,9 @@
         }
 
         if (introCard) {
-            introCard.addEventListener('click', openVideoLightbox);
+            introCard.addEventListener('click', () => {
+                openVideoLightbox('assets/intro-film.mp4?v=1', 'assets/intro-film-poster.jpg', '9 / 16');
+            });
         }
         if (lightboxPlayer) {
             lightboxPlayer.addEventListener('click', (e) => {
@@ -2459,14 +2480,19 @@
             });
         }
 
-        // Hero Testimonial Video Play Overlay
+        // Hero Testimonial Video -> Open Fullscreen Lightbox on Click
         const heroTestVideo = document.getElementById('hero-testimonial-video');
         const heroTestPlay = document.getElementById('hero-testimonial-play');
         const heroTestMedia = heroTestVideo ? heroTestVideo.closest('.hero-testimonial-media') : null;
-        if (heroTestVideo && heroTestPlay) {
-            heroTestPlay.addEventListener('click', () => { heroTestVideo.play().catch(() => {}); });
-            heroTestVideo.addEventListener('play', () => {
-                if (heroTestMedia) heroTestMedia.classList.add('playing');
+        if (heroTestMedia) {
+            heroTestMedia.addEventListener('click', () => {
+                openVideoLightbox('assets/testimonials/edit2.mp4', 'assets/testimonials/edit2-poster.jpg', '1 / 1');
+            });
+        }
+        if (heroTestPlay) {
+            heroTestPlay.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openVideoLightbox('assets/testimonials/edit2.mp4', 'assets/testimonials/edit2-poster.jpg', '1 / 1');
             });
         }
 
