@@ -1503,6 +1503,85 @@
             }
         }
 
+        /* Gym Address & Neshan Map Section */
+        .location-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 24px 28px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        [data-theme="light"] .location-card {
+            background: #ffffff;
+            border-color: #e2e8f0;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.06);
+        }
+        .location-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            min-width: 0;
+        }
+        .location-icon-box {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            background: rgba(59, 130, 246, 0.14);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: var(--sky);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        [data-theme="light"] .location-icon-box {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: #2563eb;
+        }
+        .location-text h3 {
+            font-size: 1.08rem;
+            font-weight: 900;
+            color: var(--text);
+            margin-bottom: 4px;
+        }
+        .location-text p {
+            font-size: 0.92rem;
+            color: var(--muted);
+            line-height: 1.7;
+        }
+        .neshan-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 20px;
+            border-radius: 12px;
+            background: var(--blue);
+            color: #ffffff;
+            font-weight: 800;
+            font-size: 0.9rem;
+            text-decoration: none;
+            white-space: nowrap;
+            transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .neshan-btn:hover {
+            background: var(--blue-hover);
+            transform: translateY(-2px);
+        }
+        @media (max-width: 640px) {
+            .location-card {
+                padding: 20px 18px;
+            }
+            .neshan-btn {
+                width: 100%;
+            }
+        }
+
         /* Mobile Hamburger & Slide-out Sidebar Drawer */
         .mobile-menu-btn {
             display: none;
@@ -2156,6 +2235,30 @@
                 <span style="font-size: 0.84rem; font-weight: 700; color: var(--text);">اسکن QR Code با دوربین گوشی</span>
                 <span style="font-size: 0.78rem; color: var(--muted);">اندروید: دانلود خودکار APK • آیفون (iOS): ورود مستقیم به وب‌اپ</span>
                 <a href="assets/unifit-app-qr.png" download="unifit-app-qr.png" style="font-size: 0.78rem; color: var(--sky); text-decoration: none; font-weight: 700;">دانلود تصویر QR Code برای چاپ</a>
+            </div>
+        </section>
+
+        <!-- GYM ADDRESS & NESHAN MAP SECTION -->
+        <section id="gym-location" class="section reveal" style="padding-top: 10px;">
+            <div class="location-card">
+                <div class="location-info">
+                    <div class="location-icon-box" aria-hidden="true">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 21s-6-5.686-6-10a6 6 0 1 1 12 0c0 4.314-6 10-6 10z"/>
+                            <circle cx="12" cy="11" r="2.5"/>
+                        </svg>
+                    </div>
+                    <div class="location-text">
+                        <h3>آدرس باشگاه: پیروزی ۴۹، باشگاه بایا</h3>
+                        <p>مشهد، بلوار پیروزی ۴۹ — برای مسیریابی مستقیم روی نقشه، دکمه زیر را بزنید</p>
+                    </div>
+                </div>
+                <a href="https://neshan.org/maps/places/8a1900c55df1e03c8b5cda29b89330fd" target="_blank" rel="noopener noreferrer" class="neshan-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                    </svg>
+                    <span>مسیریابی در نقشه نشان</span>
+                </a>
             </div>
         </section>
     </main>
