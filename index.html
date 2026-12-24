@@ -1879,7 +1879,7 @@
                     <p>تجربه ورزشکاران رشته‌های مختلف از تمرین با سیستم یونی‌فیت</p>
                 </div>
                 <div class="hero-testimonial-media" style="cursor: pointer;">
-                    <video id="hero-testimonial-video" src="assets/testimonials/edit2.mp4?v=2" poster="assets/testimonials/edit2-poster.jpg?v=2" preload="metadata" playsinline></video>
+                    <video id="hero-testimonial-video" src="assets/testimonials/edit2.mp4?v=2" poster="assets/testimonials/edit2-poster.jpg?v=3" preload="metadata" playsinline></video>
                     <button type="button" id="hero-testimonial-play" class="testimonial-play" aria-label="پخش تمام‌صفحه ویدیوی تجربه واقعی شاگردان"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="#fff"><polygon points="7 4 20 12 7 20 7 4"/></svg></span></button>
                 </div>
             </div>
@@ -2593,13 +2593,13 @@
         const heroTestMedia = heroTestVideo ? heroTestVideo.closest('.hero-testimonial-media') : null;
         if (heroTestMedia) {
             heroTestMedia.addEventListener('click', () => {
-                openVideoLightbox('assets/testimonials/edit2.mp4?v=2', 'assets/testimonials/edit2-poster.jpg?v=2', '1 / 1');
+                openVideoLightbox('assets/testimonials/edit2.mp4?v=2', 'assets/testimonials/edit2-poster.jpg?v=3', '1 / 1');
             });
         }
         if (heroTestPlay) {
             heroTestPlay.addEventListener('click', (e) => {
                 e.stopPropagation();
-                openVideoLightbox('assets/testimonials/edit2.mp4?v=2', 'assets/testimonials/edit2-poster.jpg?v=2', '1 / 1');
+                openVideoLightbox('assets/testimonials/edit2.mp4?v=2', 'assets/testimonials/edit2-poster.jpg?v=3', '1 / 1');
             });
         }
 
