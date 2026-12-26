@@ -1894,8 +1894,8 @@
             </div>
             <div id="intro-video-card" class="video-shell">
                 <div id="intro-video-frame" class="video-frame">
-                    <video id="intro-video-player" playsinline preload="metadata" poster="assets/intro-film-poster.jpg">
-                        <source src="assets/intro-film.mp4?v=1" type="video/mp4" />
+                    <video id="intro-video-player" playsinline preload="metadata" poster="assets/intro-film-poster.jpg?v=2">
+                        <source src="assets/intro-film.mp4?v=2" type="video/mp4" />
                         مرورگر شما از پخش ویدیو پشتیبانی نمی‌کند.
                     </video>
                     <div class="video-play-overlay" aria-hidden="true">
@@ -2298,8 +2298,8 @@
     <div id="video-lightbox" class="video-lightbox" aria-hidden="true">
         <div class="video-lightbox-box">
             <button id="video-lightbox-close" class="video-lightbox-close" type="button" aria-label="بستن ویدیو">×</button>
-            <video id="video-lightbox-player" playsinline webkit-playsinline preload="auto" controls poster="assets/intro-film-poster.jpg">
-                <source src="assets/intro-film.mp4?v=1" type="video/mp4" />
+            <video id="video-lightbox-player" playsinline webkit-playsinline preload="auto" controls poster="assets/intro-film-poster.jpg?v=2">
+                <source src="assets/intro-film.mp4?v=2" type="video/mp4" />
             </video>
         </div>
     </div>
@@ -2503,7 +2503,7 @@
 
         if (introCard) {
             introCard.addEventListener('click', () => {
-                openVideoLightbox('assets/intro-film.mp4?v=1', 'assets/intro-film-poster.jpg', '9 / 16');
+                openVideoLightbox('assets/intro-film.mp4?v=2', 'assets/intro-film-poster.jpg?v=2', '9 / 16');
             });
         }
         if (lightboxPlayer) {
